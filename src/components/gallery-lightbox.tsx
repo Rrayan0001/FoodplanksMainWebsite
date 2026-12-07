@@ -6,7 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { gallery } from "@/lib/gallery";
 import { useScrollLock } from "./use-scroll-lock";
 
-export default function GalleryLightbox({ initialIndex, onClose }: { initialIndex: number; onClose: () => void }) {
+export default function GalleryLightbox({
+  initialIndex,
+  onClose,
+}: {
+  initialIndex: number;
+  onClose: () => void;
+}) {
   const [selected, setSelected] = useState(initialIndex);
   const [direction, setDirection] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -21,7 +27,7 @@ export default function GalleryLightbox({ initialIndex, onClose }: { initialInde
 
   function move(step: number) {
     setDirection(step);
-    setSelected(current => (current + step + gallery.length) % gallery.length);
+    setSelected((current) => (current + step + gallery.length) % gallery.length);
   }
 
   return (
@@ -29,29 +35,53 @@ export default function GalleryLightbox({ initialIndex, onClose }: { initialInde
       className="lightbox"
       ref={dialog}
       aria-label="The Food Planks mood — photo gallery"
-      onCancel={event => { event.preventDefault(); onClose(); }}
-      onClick={event => { if (event.target === event.currentTarget) onClose(); }}
-      onKeyDown={event => {
-        if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
-        if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          move(1);
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          move(-1);
+        }
       }}
     >
       <div className="lightbox-content">
         <div className="lightbox-toolbar">
           <span className="eyebrow">A LITTLE OF THE FOOD PLANKS MOOD</span>
-          <button autoFocus className="lightbox-close icon-button" onClick={onClose} aria-label="Close gallery"><X /></button>
+          <button
+            autoFocus
+            className="lightbox-close icon-button"
+            onClick={onClose}
+            aria-label="Close gallery"
+          >
+            <X />
+          </button>
         </div>
         <div
           className="lightbox-image"
-          onTouchStart={event => {
-            touch.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+          onTouchStart={(event) => {
+            touch.current =
+              event.touches.length === 1
+                ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+                : null;
           }}
-          onTouchCancel={() => { touch.current = null; }}
-          onTouchEnd={event => {
+          onTouchCancel={() => {
+            touch.current = null;
+          }}
+          onTouchEnd={(event) => {
             if (!touch.current) return;
             const deltaX = event.changedTouches[0].clientX - touch.current.x;
             const deltaY = event.changedTouches[0].clientY - touch.current.y;
-            if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) move(deltaX < 0 ? 1 : -1);
+            if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5)
+              move(deltaX < 0 ? 1 : -1);
             touch.current = null;
           }}
         >
@@ -68,11 +98,17 @@ export default function GalleryLightbox({ initialIndex, onClose }: { initialInde
         <div className="lightbox-bottom">
           <div aria-live="polite" aria-atomic="true">
             <h3>{gallery[selected].title}</h3>
-            <p>Food Planks, Yelahanka · {selected + 1} / {gallery.length}</p>
+            <p>
+              Food Planks, Yelahanka · {selected + 1} / {gallery.length}
+            </p>
           </div>
           <div className="lightbox-arrows">
-            <button className="icon-button" onClick={() => move(-1)} aria-label="Previous image"><ArrowLeft /></button>
-            <button className="icon-button" onClick={() => move(1)} aria-label="Next image"><ArrowRight /></button>
+            <button className="icon-button" onClick={() => move(-1)} aria-label="Previous image">
+              <ArrowLeft />
+            </button>
+            <button className="icon-button" onClick={() => move(1)} aria-label="Next image">
+              <ArrowRight />
+            </button>
           </div>
         </div>
       </div>

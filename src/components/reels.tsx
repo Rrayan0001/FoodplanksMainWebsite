@@ -32,7 +32,12 @@ export function ReelsStrip() {
             onClick={() => setSelected(index)}
             aria-label={`Play ${reel.title}`}
           >
-            <Image src={reel.poster} alt={reel.title} fill sizes="(max-width: 760px) 150px, 205px" />
+            <Image
+              src={reel.poster}
+              alt={reel.title}
+              fill
+              sizes="(max-width: 760px) 150px, 205px"
+            />
             <span className="reel-card-overlay">
               <span className="reel-card-caption">{reel.title}</span>
               <Play size={26} aria-hidden="true" className="reel-play-badge" />
@@ -45,7 +50,12 @@ export function ReelsStrip() {
         <div className="reels-photos">
           {["food-7", "food-8", "food-9"].map((name, index) => (
             <div className="reels-photo" key={name}>
-              <Image src={`/images/${name}.jpg`} alt={`A dish at Food Planks, Yelahanka — photo ${index + 1}`} fill sizes="(max-width: 760px) 30vw, 220px" />
+              <Image
+                src={`/images/${name}.jpg`}
+                alt={`A dish at Food Planks, Yelahanka — photo ${index + 1}`}
+                fill
+                sizes="(max-width: 760px) 30vw, 220px"
+              />
             </div>
           ))}
         </div>
@@ -55,13 +65,28 @@ export function ReelsStrip() {
           ref={dialog}
           className="reel-dialog"
           aria-label={`${reels[selected].title} — Food Planks reel`}
-          onCancel={event => { event.preventDefault(); close(); }}
-          onClick={event => { if (event.target === event.currentTarget) close(); }}
-          onKeyDown={event => {
-            if (event.key === "Escape") { event.preventDefault(); close(); }
+          onCancel={(event) => {
+            event.preventDefault();
+            close();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) close();
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              close();
+            }
           }}
         >
-          <button type="button" className="icon-button reel-dialog-close" onClick={close} aria-label="Close reel"><X size={22} /></button>
+          <button
+            type="button"
+            className="icon-button reel-dialog-close"
+            onClick={close}
+            aria-label="Close reel"
+          >
+            <X size={22} />
+          </button>
           <div className="reel-dialog-body">
             <video
               className="reel-dialog-video"

@@ -7,10 +7,13 @@ test("welcome preview stays, dismisses, and does not consume the session", async
   const overlay = page.getByRole("dialog", { name: "Welcome to Food Planks" });
   await expect(overlay).toBeVisible();
   await expect(overlay.locator(".welcome-doodle path")).toHaveCount(7);
+  await expect(overlay.locator(".welcome-doodle-arch")).toHaveCount(6);
+  await expect(overlay.locator(".welcome-doodle-core")).toHaveCount(1);
   await expect(overlay.getByText("SETTING YOUR TABLE")).toBeVisible();
   await expect(overlay.getByText("Food Planks", { exact: true })).toBeVisible();
   expect(
-    (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations,
+    (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze())
+      .violations,
   ).toEqual([]);
   await page.screenshot({ path: "/tmp/opencode/foodplanks-welcome.png" });
   const skip = overlay.getByRole("button", { name: "Skip intro" });

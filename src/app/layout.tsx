@@ -14,21 +14,44 @@ const serif = Cormorant_Garamond({
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
+  ),
   title: "Food Planks — Multi-cuisine restaurant in Yelahanka New Town, Bengaluru",
-  description: "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town. North Indian, Continental, Chinese, seafood and more.",
+  description:
+    "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town. North Indian, Continental, Chinese, seafood and more.",
   openGraph: {
     title: "Food Planks — Gather round. Stay a while.",
-    description: "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town, Bengaluru.",
+    description:
+      "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town, Bengaluru.",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/hero-sunset.jpg", width: 1703, height: 924, alt: "Food Planks — wooden restaurant exterior in Yelahanka" }],
+    images: [
+      {
+        url: "/images/hero-sunset.jpg",
+        width: 1703,
+        height: 924,
+        alt: "Food Planks — wooden restaurant exterior in Yelahanka",
+      },
+    ],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#183d32", viewportFit: "cover" };
 
+// Runs before first paint: marks whether the intro should play so the veil
+// can cover the hero immediately and hero entrance animations stay paused.
+const introBootstrap = `(function(){try{var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;var seen=false;try{seen=sessionStorage.getItem("foodplanks-welcome-seen")==="1"}catch(e){}var stay=new URLSearchParams(location.search).get("welcome")==="stay";document.documentElement.dataset.intro=(!reduced&&(stay||!seen))?"show":"skip"}catch(e){document.documentElement.dataset.intro="skip"}})()`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${serif.variable} ${sans.variable}`}><body>{children}</body></html>;
+  return (
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }

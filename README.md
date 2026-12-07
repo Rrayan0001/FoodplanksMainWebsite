@@ -11,6 +11,26 @@ npm run dev
 
 Open http://localhost:3000. Node.js 20.9+ is required. If Node isn't on this VM's PATH, run `export PATH="$HOME/.local/node/bin:$PATH"` first.
 
+## Project structure
+
+```
+src/                 Next.js app, components and content data
+public/images/       Optimised images served by the site
+assets/              Raw source material (not served directly)
+  brand/             Logos and wordmarks
+  hero/              Hero section renders
+  renders/           Full-size design renders
+  photos/            Original photography and reels
+docs/                Product and menu notes
+```
+
+## Formatting
+
+```bash
+npm run format        # format the codebase with Prettier
+npm run format:check  # verify formatting without writing changes
+```
+
 ## Production
 
 ```bash

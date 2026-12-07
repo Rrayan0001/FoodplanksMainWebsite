@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+public/
+assets/
+docs/
+AGENTS.md
+CLAUDE.md
+package-lock.json
+*.tsbuildinfo

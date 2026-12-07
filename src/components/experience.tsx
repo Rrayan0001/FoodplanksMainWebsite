@@ -2,8 +2,25 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, ArrowLeft, ArrowRight, MapPin, Utensils, Phone, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent, type MouseEvent } from "react";
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  MapPin,
+  Utensils,
+  Phone,
+  Pause,
+  Play,
+} from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
 import { flavours, restaurant } from "@/lib/restaurant";
 import { gallery } from "@/lib/gallery";
 import { useScrollLock } from "./use-scroll-lock";
@@ -18,8 +35,18 @@ const links = [
   { id: "visit", label: "Find us" },
 ];
 
-export function BookingButton({ children, className }: { children: ReactNode; className?: string }) {
-  return <a className={className} href={restaurant.contactUrl}>{children}</a>;
+export function BookingButton({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <a className={className} href={restaurant.contactUrl}>
+      {children}
+    </a>
+  );
 }
 
 export function Header() {
@@ -41,40 +68,69 @@ export function Header() {
         if (document.body.style.position === "fixed") return;
         setScrolled(window.scrollY > 32);
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        if (progress.current)
+          progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
       });
     };
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-    }, { rootMargin: "-15% 0px -60% 0px" });
-    links.forEach(({ id }) => { const section = document.getElementById(id); if (section) observer.observe(section); });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: "-15% 0px -60% 0px" },
+    );
+    links.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer, .mobile-actions"));
-    const previous = background.map(element => element.inert);
-    background.forEach(element => { element.inert = true; });
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>("main, footer, .mobile-actions"),
+    );
+    const previous = background.map((element) => element.inert);
+    background.forEach((element) => {
+      element.inert = true;
+    });
     nav.current?.querySelector<HTMLAnchorElement>("a")?.focus();
     const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
       if (event.key !== "Tab") return;
       const items = header.current?.querySelectorAll<HTMLElement>("a, button");
       const first = items?.[0];
       const last = items?.[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      }
+      if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     };
     const media = window.matchMedia("(min-width: 761px)");
-    const closeOnDesktop = () => { if (media.matches) setOpen(false); };
+    const closeOnDesktop = () => {
+      if (media.matches) setOpen(false);
+    };
     media.addEventListener("change", closeOnDesktop);
     document.addEventListener("keydown", onKey);
     return () => {
-      background.forEach((element, index) => { element.inert = previous[index]; });
+      background.forEach((element, index) => {
+        element.inert = previous[index];
+      });
       document.removeEventListener("keydown", onKey);
       media.removeEventListener("change", closeOnDesktop);
     };
@@ -87,24 +143,66 @@ export function Header() {
     requestAnimationFrame(() => {
       const section = document.getElementById(id);
       history.pushState(null, "", `#${id}`);
-      section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-      if (section) { section.tabIndex = -1; section.focus({ preventScroll: true }); }
+      section?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+      if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+      }
     });
   }
 
   return (
-    <header ref={header} className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "menu-open" : ""}`}>
+    <header
+      ref={header}
+      className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "menu-open" : ""}`}
+    >
       <div className="wrap header-inner">
         <a href="#" className="brand" aria-label="Food Planks home" onClick={() => setOpen(false)}>
-          <Image src="/images/logo-fp.png" alt="Food Planks — Taste of the Town" width={148} height={117} className="brand-logo-img" />
+          <Image
+            src="/images/logo-fp.png"
+            alt="Food Planks — Taste of the Town"
+            width={148}
+            height={117}
+            className="brand-logo-img"
+          />
         </a>
-        <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>
-          <span className="menu-icon" aria-hidden="true"><span /><span /></span>
+        <button
+          ref={toggle}
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="main-nav"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          onClick={() => setOpen(!open)}
+        >
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+          </span>
         </button>
         <nav id="main-nav" ref={nav} aria-label="Main navigation" className={open ? "open" : ""}>
           <span className="mobile-nav-eyebrow eyebrow">MAKE YOURSELF AT HOME</span>
-          {links.map((link, index) => <a key={link.id} href={`#${link.id}`} aria-current={active === link.id && scrolled ? "location" : undefined} onClick={event => navigate(event, link.id)} style={{ animationDelay: `${index * 45}ms` }}><span className="nav-index" aria-hidden="true">0{index + 1}</span>{link.label}<ArrowUpRight className="mobile-nav-arrow" size={22} /></a>)}
-          <BookingButton className="nav-book">A table for you <ArrowUpRight size={18} /></BookingButton>
+          {links.map((link, index) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              aria-current={active === link.id && scrolled ? "location" : undefined}
+              onClick={(event) => navigate(event, link.id)}
+              style={{ animationDelay: `${index * 45}ms` }}
+            >
+              <span className="nav-index" aria-hidden="true">
+                0{index + 1}
+              </span>
+              {link.label}
+              <ArrowUpRight className="mobile-nav-arrow" size={22} />
+            </a>
+          ))}
+          <BookingButton className="nav-book">
+            A table for you <ArrowUpRight size={18} />
+          </BookingButton>
           <span className="mobile-nav-note">Yelahanka New Town, Bengaluru</span>
         </nav>
       </div>
@@ -119,18 +217,42 @@ export function Reveal({ children, className = "" }: { children: ReactNode; clas
     const element = ref.current;
     if (!element) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const show = () => { element.classList.remove("reveal-waiting"); element.classList.add("is-revealed"); };
-    if (media.matches || element.getBoundingClientRect().top < window.innerHeight) { show(); return; }
+    const show = () => {
+      element.classList.remove("reveal-waiting");
+      element.classList.add("is-revealed");
+    };
+    if (media.matches || element.getBoundingClientRect().top < window.innerHeight) {
+      show();
+      return;
+    }
     element.classList.add("reveal-waiting");
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { show(); observer.disconnect(); }
-    }, { threshold: 0.08 });
-    const reduce = () => { if (media.matches) { show(); observer.disconnect(); } };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          show();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 },
+    );
+    const reduce = () => {
+      if (media.matches) {
+        show();
+        observer.disconnect();
+      }
+    };
     observer.observe(element);
     media.addEventListener("change", reduce);
-    return () => { observer.disconnect(); media.removeEventListener("change", reduce); };
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", reduce);
+    };
   }, []);
-  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
+  return (
+    <div ref={ref} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 export function MotionRibbon() {
@@ -138,24 +260,60 @@ export function MotionRibbon() {
   const ribbon = useRef<HTMLDivElement>(null);
   useEffect(() => {
     document.documentElement.dataset.motionPaused = String(paused);
-    return () => { delete document.documentElement.dataset.motionPaused; };
+    return () => {
+      delete document.documentElement.dataset.motionPaused;
+    };
   }, [paused]);
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.target.classList.toggle("ambient-visible", entry.isIntersecting));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) =>
+        entry.target.classList.toggle("ambient-visible", entry.isIntersecting),
+      );
     });
     if (ribbon.current) observer.observe(ribbon.current);
     const stamp = document.querySelector(".round-stamp");
     if (stamp) observer.observe(stamp);
     return () => observer.disconnect();
   }, []);
-  const words = ["MULTI-CUISINE TABLE", "INDOOR & OUTDOOR SEATING", "YELAHANKA NEW TOWN", "FAMILIES WELCOME"];
-  return <div className="welcome-ribbon" ref={ribbon}>
-    <div className="ribbon-window" tabIndex={0} role="region" aria-label="Food Planks welcome messages"><div className="ribbon-track">
-      {[0, 1].map(copy => <div className="ribbon-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>{words.map(word => <span key={word}>{word}<span className="ribbon-flower" aria-hidden="true"><BrandStar /></span></span>)}</div>)}
-    </div></div>
-    <button className="ribbon-control" aria-label={paused ? "Play ambient motion" : "Pause ambient motion"} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>
-  </div>;
+  const words = [
+    "MULTI-CUISINE TABLE",
+    "INDOOR & OUTDOOR SEATING",
+    "YELAHANKA NEW TOWN",
+    "FAMILIES WELCOME",
+  ];
+  return (
+    <div className="welcome-ribbon" ref={ribbon}>
+      <div
+        className="ribbon-window"
+        tabIndex={0}
+        role="region"
+        aria-label="Food Planks welcome messages"
+      >
+        <div className="ribbon-track">
+          {[0, 1].map((copy) => (
+            <div className="ribbon-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {words.map((word) => (
+                <span key={word}>
+                  {word}
+                  <span className="ribbon-flower" aria-hidden="true">
+                    <BrandStar />
+                  </span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button
+        className="ribbon-control"
+        aria-label={paused ? "Play ambient motion" : "Pause ambient motion"}
+        aria-pressed={paused}
+        onClick={() => setPaused(!paused)}
+      >
+        {paused ? <Play size={16} /> : <Pause size={16} />}
+      </button>
+    </div>
+  );
 }
 
 export function MobileActions() {
@@ -164,17 +322,36 @@ export function MobileActions() {
     const hero = document.querySelector(".hero");
     if (!hero) return;
     const headerHeight = document.querySelector("header")?.getBoundingClientRect().height || 80;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (document.body.style.position !== "fixed") setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= headerHeight);
-    }, { rootMargin: `-${headerHeight}px 0px 0px` });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (document.body.style.position !== "fixed")
+          setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= headerHeight);
+      },
+      { rootMargin: `-${headerHeight}px 0px 0px` },
+    );
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
-  return <nav className={`mobile-actions ${visible ? "actions-visible" : ""}`} aria-label="Quick restaurant actions" inert={!visible}>
-    <a href={restaurant.menuUrl} target="_blank" rel="noreferrer"><Utensils size={18} /><span>Menu</span></a>
-    <a href={restaurant.directionsUrl} target="_blank" rel="noreferrer"><MapPin size={18} /><span>Directions</span></a>
-    <a className="mobile-reserve" href={restaurant.contactUrl}><Phone size={18} /><span>Call</span></a>
-  </nav>;
+  return (
+    <nav
+      className={`mobile-actions ${visible ? "actions-visible" : ""}`}
+      aria-label="Quick restaurant actions"
+      inert={!visible}
+    >
+      <a href={restaurant.menuUrl} target="_blank" rel="noreferrer">
+        <Utensils size={18} />
+        <span>Menu</span>
+      </a>
+      <a href={restaurant.directionsUrl} target="_blank" rel="noreferrer">
+        <MapPin size={18} />
+        <span>Directions</span>
+      </a>
+      <a className="mobile-reserve" href={restaurant.contactUrl}>
+        <Phone size={18} />
+        <span>Call</span>
+      </a>
+    </nav>
+  );
 }
 
 const filters = ["The whole table", "North Indian", "Continental & Chinese"];
@@ -184,15 +361,31 @@ export function FlavourMenu() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const panel = useRef<HTMLDivElement>(null);
   const selectionVersion = useRef(0);
-  const shown = active === filters[0] ? flavours : flavours.filter(item => item.category === active);
+  const shown =
+    active === filters[0] ? flavours : flavours.filter((item) => item.category === active);
   function select(filter: string) {
     const version = ++selectionVersion.current;
     if (filter === active) return;
     const cards = panel.current?.querySelectorAll<HTMLElement>(".dish-card");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cards) { setActive(filter); return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cards) {
+      setActive(filter);
+      return;
+    }
     // Exit and enter use opacity/transform only. No animation dependency required.
-    const commit = () => { if (selectionVersion.current === version) setActive(filter); };
-    Promise.all(Array.from(cards, card => card.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], { duration: 100 }).finished)).then(commit).catch(commit);
+    const commit = () => {
+      if (selectionVersion.current === version) setActive(filter);
+    };
+    Promise.all(
+      Array.from(
+        cards,
+        (card) =>
+          card.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], {
+            duration: 100,
+          }).finished,
+      ),
+    )
+      .then(commit)
+      .catch(commit);
   }
   function handleKey(event: KeyboardEvent, index: number) {
     let next = index;
@@ -206,18 +399,81 @@ export function FlavourMenu() {
     tabs.current[next]?.focus();
     tabs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
-  return <>
-    <div className="menu-tabs" role="tablist" aria-label="Explore the menu by cuisine">
-      {filters.map((filter, index) => <button key={filter} ref={el => { tabs.current[index] = el; }} type="button" role="tab" id={`flavour-tab-${index}`} aria-selected={active === filter} aria-controls="flavour-panel" tabIndex={active === filter ? 0 : -1} onKeyDown={event => handleKey(event, index)} onClick={() => select(filter)}>{filter}<span>0{filter === filters[0] ? flavours.length : flavours.filter(item => item.category === filter).length}</span></button>)}
-    </div>
-    <div ref={panel} id="flavour-panel" role="tabpanel" tabIndex={0} aria-labelledby={`flavour-tab-${filters.indexOf(active)}`} className="dish-grid">
-      {shown.map((dish, index) => <article className="dish-card" key={`${active}-${dish.title}`} style={{ animationDelay: `${index * 45}ms` }}>
-        <div className="dish-image" style={{ "--dish-backdrop": `url("${dish.image}")`, "--dish-zoom": dish.zoom ?? 1 } as CSSProperties}><Image src={dish.image} alt={dish.alt} fill sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 44vw, 30vw" quality={65} /><span className="dish-number">0{flavours.indexOf(dish) + 1}</span><span className="dish-tag">{dish.tag}</span></div>
-        <div className="dish-caption"><span className="eyebrow">{dish.label}</span><h3>{dish.title}</h3><p>{dish.description}</p><span className="dish-rule" /></div>
-      </article>)}
-    </div>
-    <span className="sr-only" role="status">{shown.length} cuisine cards shown.</span>
-  </>;
+  return (
+    <>
+      <div className="menu-tabs" role="tablist" aria-label="Explore the menu by cuisine">
+        {filters.map((filter, index) => (
+          <button
+            key={filter}
+            ref={(el) => {
+              tabs.current[index] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`flavour-tab-${index}`}
+            aria-selected={active === filter}
+            aria-controls="flavour-panel"
+            tabIndex={active === filter ? 0 : -1}
+            onKeyDown={(event) => handleKey(event, index)}
+            onClick={() => select(filter)}
+          >
+            {filter}
+            <span>
+              0
+              {filter === filters[0]
+                ? flavours.length
+                : flavours.filter((item) => item.category === filter).length}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div
+        ref={panel}
+        id="flavour-panel"
+        role="tabpanel"
+        tabIndex={0}
+        aria-labelledby={`flavour-tab-${filters.indexOf(active)}`}
+        className="dish-grid"
+      >
+        {shown.map((dish, index) => (
+          <article
+            className="dish-card"
+            key={`${active}-${dish.title}`}
+            style={{ animationDelay: `${index * 45}ms` }}
+          >
+            <div
+              className="dish-image"
+              style={
+                {
+                  "--dish-backdrop": `url("${dish.image}")`,
+                  "--dish-zoom": dish.zoom ?? 1,
+                } as CSSProperties
+              }
+            >
+              <Image
+                src={dish.image}
+                alt={dish.alt}
+                fill
+                sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 44vw, 30vw"
+                quality={65}
+              />
+              <span className="dish-number">0{flavours.indexOf(dish) + 1}</span>
+              <span className="dish-tag">{dish.tag}</span>
+            </div>
+            <div className="dish-caption">
+              <span className="eyebrow">{dish.label}</span>
+              <h3>{dish.title}</h3>
+              <p>{dish.description}</p>
+              <span className="dish-rule" />
+            </div>
+          </article>
+        ))}
+      </div>
+      <span className="sr-only" role="status">
+        {shown.length} cuisine cards shown.
+      </span>
+    </>
+  );
 }
 
 export function Gallery() {
@@ -234,10 +490,15 @@ export function Gallery() {
   useEffect(() => {
     const element = track.current;
     if (!element) return;
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) setCurrent(Number((entry.target as HTMLElement).dataset.index)); });
-    }, { root: element, threshold: 0.65 });
-    element.querySelectorAll(".gallery-item").forEach(item => observer.observe(item));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setCurrent(Number((entry.target as HTMLElement).dataset.index));
+        });
+      },
+      { root: element, threshold: 0.65 },
+    );
+    element.querySelectorAll(".gallery-item").forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
 
@@ -245,21 +506,79 @@ export function Gallery() {
     const element = track.current;
     const item = element?.children[index] as HTMLElement | undefined;
     if (!element || !item) return;
-    element.scrollTo({ left: item.offsetLeft - (element.clientWidth - item.clientWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    element.scrollTo({
+      left: item.offsetLeft - (element.clientWidth - item.clientWidth) / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   }
 
-  return <>
-    <div className="gallery-grid" ref={track} aria-label="Dining moments gallery">
-      {gallery.map((image, index) => <button data-index={index} className={`gallery-item gallery-item-${index}`} key={image.src} aria-label={`View ${image.title}`} onClick={event => { lastTrigger.current = event.currentTarget; setSelected(index); }}>
-        <div className="gallery-image"><Image src={image.src} alt={image.alt} fill sizes="(max-width: 760px) 80vw, 30vw" quality={65} /><span className="gallery-expand"><ArrowUpRight size={22} /></span></div>
-        <div className="gallery-caption"><span>{image.sub}</span><h3>{image.title}</h3></div>
-      </button>)}
-    </div>
-    <div className="gallery-controls">
-      <span className="gallery-hint">SWIPE THROUGH THE MOMENTS.</span>
-      <div className="gallery-pagination">{gallery.map((image, index) => <button key={image.src} aria-label={`Show ${image.title}`} aria-current={current === index ? "true" : undefined} onClick={() => goTo(index)}><span /></button>)}</div>
-      <div className="gallery-nav"><button aria-label="Previous gallery card" disabled={current === 0} onClick={() => goTo(current - 1)}><ArrowLeft size={18} /></button><button aria-label="Next gallery card" disabled={current === gallery.length - 1} onClick={() => goTo(current + 1)}><ArrowRight size={18} /></button></div>
-    </div>
-    {open && <GalleryLightbox initialIndex={selected} onClose={() => setSelected(null)} />}
-  </>;
+  return (
+    <>
+      <div className="gallery-grid" ref={track} aria-label="Dining moments gallery">
+        {gallery.map((image, index) => (
+          <button
+            data-index={index}
+            className={`gallery-item gallery-item-${index}`}
+            key={image.src}
+            aria-label={`View ${image.title}`}
+            onClick={(event) => {
+              lastTrigger.current = event.currentTarget;
+              setSelected(index);
+            }}
+          >
+            <div className="gallery-image">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(max-width: 760px) 80vw, 30vw"
+                quality={65}
+              />
+              <span className="gallery-expand">
+                <ArrowUpRight size={22} />
+              </span>
+            </div>
+            <div className="gallery-caption">
+              <span>{image.sub}</span>
+              <h3>{image.title}</h3>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="gallery-controls">
+        <span className="gallery-hint">SWIPE THROUGH THE MOMENTS.</span>
+        <div className="gallery-pagination">
+          {gallery.map((image, index) => (
+            <button
+              key={image.src}
+              aria-label={`Show ${image.title}`}
+              aria-current={current === index ? "true" : undefined}
+              onClick={() => goTo(index)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+        <div className="gallery-nav">
+          <button
+            aria-label="Previous gallery card"
+            disabled={current === 0}
+            onClick={() => goTo(current - 1)}
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <button
+            aria-label="Next gallery card"
+            disabled={current === gallery.length - 1}
+            onClick={() => goTo(current + 1)}
+          >
+            <ArrowRight size={18} />
+          </button>
+        </div>
+      </div>
+      {open && <GalleryLightbox initialIndex={selected} onClose={() => setSelected(null)} />}
+    </>
+  );
 }

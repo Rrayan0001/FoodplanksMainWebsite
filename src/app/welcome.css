@@ -1,4 +1,22 @@
-/* Food Planks welcome intro: the logo's wavy arches draw in, then the veil lifts. */
+/* Food Planks welcome intro: nested wavy arches draw in, then the veil lifts. */
+
+/* Pre-paint gate (data-intro set by bootstrap script in layout). */
+html:not([data-intro="show"]) .welcome {
+  display: none !important;
+}
+
+/* Hold hero entrance until the intro starts leaving (data-intro-done). */
+html[data-intro="show"]:not([data-intro-done]) .hero-image,
+html[data-intro="show"]:not([data-intro-done]) .hero-eyebrow,
+html[data-intro="show"]:not([data-intro-done]) .hero h1,
+html[data-intro="show"]:not([data-intro-done]) .hero-content > p,
+html[data-intro="show"]:not([data-intro-done]) .hero-actions,
+html[data-intro="show"]:not([data-intro-done]) .hero-line > span,
+html[data-intro="show"]:not([data-intro-done]) .hero-line > em,
+html[data-intro="show"]:not([data-intro-done]) .scroll-cue {
+  animation-play-state: paused !important;
+}
+
 .welcome {
   position: fixed;
   inset: 0;
@@ -38,36 +56,49 @@
   margin: 24px 0 6px;
   color: var(--peach);
 }
-.welcome-doodle path {
+.welcome-doodle-arch {
   fill: none;
-  stroke-width: 5;
+  stroke-width: 5.5;
   stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: doodle-draw 0.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: doodle-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
-.welcome-doodle path:nth-of-type(2) { animation-delay: 0.14s; }
-.welcome-doodle path:nth-of-type(3) { animation-delay: 0.28s; }
-.welcome-doodle path:nth-of-type(4) { animation-delay: 0.38s; }
-.welcome-doodle path:nth-of-type(5) { animation-delay: 0.46s; }
-.welcome-doodle path:nth-of-type(6) { animation-delay: 0.54s; }
-.welcome-doodle path:nth-of-type(7) { animation-delay: 0.64s; }
-.welcome-doodle path:nth-of-type(8) { animation-delay: 0.72s; }
-.welcome-doodle path:nth-of-type(9) { animation-delay: 0.80s; }
-.welcome-doodle path:nth-of-type(10) { animation-delay: 0.88s; }
-.welcome-doodle path:nth-of-type(11) { animation-delay: 0.98s; }
+.welcome-doodle-arch:nth-of-type(2) {
+  animation-delay: 0.12s;
+}
+.welcome-doodle-arch:nth-of-type(3) {
+  animation-delay: 0.24s;
+}
+.welcome-doodle-arch:nth-of-type(4) {
+  animation-delay: 0.36s;
+}
+.welcome-doodle-arch:nth-of-type(5) {
+  animation-delay: 0.48s;
+}
+.welcome-doodle-arch:nth-of-type(6) {
+  animation-delay: 0.6s;
+}
+.welcome-doodle-core {
+  stroke: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: core-pop 0.45s 0.78s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
 .welcome-word {
   font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(42px, 11vw, 64px);
   line-height: 1;
   letter-spacing: -1.2px;
-  animation: welcome-rise 0.6s 0.85s both;
+  animation: welcome-rise 0.6s 1s both;
 }
 .welcome-sub {
   font-size: 10px;
   letter-spacing: 4px;
   margin-top: 10px;
-  animation: welcome-rise 0.6s 0.98s both;
+  animation: welcome-rise 0.6s 1.12s both;
 }
 .welcome-tag {
   font-family: var(--font-serif), Georgia, serif;
@@ -75,7 +106,7 @@
   font-size: 20px;
   color: #f3d8be;
   margin-top: 12px;
-  animation: welcome-rise 0.6s 1.08s both;
+  animation: welcome-rise 0.6s 1.22s both;
 }
 .welcome-loader {
   width: min(220px, 50vw);
@@ -89,7 +120,7 @@
   height: 100%;
   background: var(--peach);
   transform-origin: left;
-  animation: loader-fill 1.6s 0.15s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  animation: loader-fill 1.8s 0.15s cubic-bezier(0.3, 0.6, 0.3, 1) both;
 }
 .welcome-hint {
   font-size: 9px;
@@ -118,33 +149,82 @@
 }
 
 @keyframes doodle-draw {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes core-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 @keyframes welcome-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes welcome-content-in {
-  from { opacity: 0; transform: scale(0.985); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 @keyframes loader-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @media (max-height: 620px) {
-  .welcome-inner { padding: 28px 20px 84px; }
-  .welcome-doodle { width: min(160px, 44vw); margin: 14px 0 2px; }
-  .welcome-word { font-size: clamp(38px, 9vw, 54px); }
-  .welcome-tag { font-size: 17px; margin-top: 8px; }
-  .welcome-loader { margin-top: 18px; }
+  .welcome-inner {
+    padding: 28px 20px 84px;
+  }
+  .welcome-doodle {
+    width: min(160px, 44vw);
+    margin: 14px 0 2px;
+  }
+  .welcome-word {
+    font-size: clamp(38px, 9vw, 54px);
+  }
+  .welcome-tag {
+    font-size: 17px;
+    margin-top: 8px;
+  }
+  .welcome-loader {
+    margin-top: 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome { display: none; }
-  .welcome-doodle path, .welcome-word, .welcome-sub, .welcome-tag,
-  .welcome-hint, .welcome-eyebrow, .welcome-loader > span, .welcome-inner {
+  .welcome {
+    display: none;
+  }
+  .welcome-doodle-arch,
+  .welcome-doodle-core,
+  .welcome-word,
+  .welcome-sub,
+  .welcome-tag,
+  .welcome-hint,
+  .welcome-eyebrow,
+  .welcome-loader > span,
+  .welcome-inner {
     animation: none !important;
   }
 }

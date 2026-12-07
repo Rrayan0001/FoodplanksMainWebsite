@@ -11,7 +11,8 @@ export const restaurant = {
   website: "foodplanks.com",
   menuUrl: "https://www.zomato.com/bangalore/food-planks-1-sahakara-nagar-bangalore/menu",
   listingUrl: "https://www.zomato.com/bangalore/food-planks-1-sahakara-nagar-bangalore",
-  eazydinerUrl: "https://www.eazydiner.com/bengaluru/food-planks-sahakara-nagar-north-bengaluru-691095",
+  eazydinerUrl:
+    "https://www.eazydiner.com/bengaluru/food-planks-sahakara-nagar-north-bengaluru-691095",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=13.0877931,77.5903605",
   contactUrl: "tel:+919901158899",
   facebookUrl: "https://www.facebook.com/Foodplanksblr/",
