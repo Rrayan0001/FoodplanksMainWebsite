@@ -43,6 +43,7 @@ export function SiteFooter() {
               <Link href="/v2/banquet">Banquet menus</Link>
               <Link href="/v2/media">Media</Link>
               <Link href="/v2#faq">FAQ</Link>
+              <Link href="/">Original site</Link>
             </div>
           </div>
 

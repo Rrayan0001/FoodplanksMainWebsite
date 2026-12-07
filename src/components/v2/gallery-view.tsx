@@ -19,8 +19,14 @@ export function GalleryView() {
 
   function move(step: number) {
     setSelected((current) =>
-      current === null ? null : (current + step + v2Gallery.length) % v2Gallery.length,
+      current === null ? null : (current + step + items.length) % items.length,
     );
+  }
+
+  function changeFilter(next: (typeof filters)[number]) {
+    setFilter(next);
+    setSelected(null);
+    if (dialogRef.current?.open) dialogRef.current.close();
   }
 
   return (
@@ -32,7 +38,7 @@ export function GalleryView() {
             type="button"
             className="v2-filter-btn"
             aria-pressed={filter === item}
-            onClick={() => setFilter(item)}
+            onClick={() => changeFilter(item)}
           >
             {item}
           </button>
@@ -40,12 +46,12 @@ export function GalleryView() {
       </div>
 
       <div className="v2-gallery-grid">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <button
             key={item.src}
             type="button"
             className="v2-gallery-item"
-            onClick={() => setSelected(v2Gallery.indexOf(item))}
+            onClick={() => setSelected(index)}
             aria-label={`Open photo: ${item.title}`}
           >
             <Image
@@ -87,18 +93,18 @@ export function GalleryView() {
           <div className="v2-lightbox-panel">
             <div className="v2-lightbox-media">
               <Image
-                key={v2Gallery[selected].src}
-                src={v2Gallery[selected].src}
-                alt={v2Gallery[selected].alt}
+                key={items[selected].src}
+                src={items[selected].src}
+                alt={items[selected].alt}
                 fill
                 sizes="(max-width: 1100px) 100vw, 1040px"
               />
             </div>
             <div className="v2-lightbox-bar">
               <div aria-live="polite">
-                <p className="v2-lightbox-caption">{v2Gallery[selected].title}</p>
+                <p className="v2-lightbox-caption">{items[selected].title}</p>
                 <span className="v2-lightbox-count">
-                  {v2Gallery[selected].category} · {selected + 1} / {v2Gallery.length}
+                  {items[selected].category} · {selected + 1} / {items.length}
                 </span>
               </div>
               <div className="v2-lightbox-actions">

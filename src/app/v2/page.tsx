@@ -5,7 +5,6 @@ import { cuisines } from "@/lib/content";
 import { restaurant } from "@/lib/restaurant";
 import { AmbientVideo } from "@/components/v2/ambient-video";
 import { BanquetShowcase } from "@/components/v2/banquet-showcase";
-import { EnquiryButton } from "@/components/v2/enquiry-button";
 import { Faq } from "@/components/v2/faq";
 import { GalleryView } from "@/components/v2/gallery-view";
 import { HeroSlideshow } from "@/components/v2/hero-slideshow";
@@ -54,7 +53,13 @@ export default function V2HomePage() {
             A cosy, wood-and-lights restaurant with a menu for the whole table.
           </p>
           <div className="v2-hero-actions">
-            <EnquiryButton className="v2-btn v2-btn--peach">Find your table</EnquiryButton>
+            <a
+              className="v2-btn v2-btn--peach"
+              href={restaurant.contactUrl}
+              aria-label={`Call ${restaurant.phone} to enquire about a table`}
+            >
+              Find your table
+            </a>
             <Link href="/v2/menu" className="v2-btn v2-btn--ghost">
               A taste of Food Planks
             </Link>
@@ -290,7 +295,13 @@ export default function V2HomePage() {
             </h2>
           </div>
           <div className="v2-cta-actions">
-            <EnquiryButton className="v2-btn v2-btn--peach">Plan your visit</EnquiryButton>
+            <a
+              className="v2-btn v2-btn--peach"
+              href={restaurant.contactUrl}
+              aria-label={`Call ${restaurant.phone} to plan your visit`}
+            >
+              Call us
+            </a>
             <a
               className="v2-btn v2-btn--ghost"
               href={restaurant.directionsUrl}

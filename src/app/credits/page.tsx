@@ -8,9 +8,14 @@ export const metadata: Metadata = { title: "Sources & image credits — Food Pla
 export default function Credits() {
   return (
     <main className="credits-page wrap">
-      <Link className="text-link" href="/">
-        ← Back to Food Planks
-      </Link>
+      <nav className="credits-back" aria-label="Back to the site">
+        <Link className="text-link" href="/">
+          ← Original site
+        </Link>
+        <Link className="text-link" href="/v2">
+          ← New website
+        </Link>
+      </nav>
       <p className="eyebrow">THE DETAILS BEHIND THE DESIGN</p>
       <h1>
         Sources &<br />

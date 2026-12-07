@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   ArrowUpRight,
@@ -161,7 +162,7 @@ export function Header() {
       className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "menu-open" : ""}`}
     >
       <div className="wrap header-inner">
-        <a href="#" className="brand" aria-label="Food Planks home" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand" aria-label="Food Planks home" onClick={() => setOpen(false)}>
           <Image
             src="/images/logo-fp.png"
             alt="Food Planks — Taste of the Town"
@@ -169,7 +170,7 @@ export function Header() {
             height={117}
             className="brand-logo-img"
           />
-        </a>
+        </Link>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -200,9 +201,6 @@ export function Header() {
               <ArrowUpRight className="mobile-nav-arrow" size={22} />
             </a>
           ))}
-          <BookingButton className="nav-book">
-            A table for you <ArrowUpRight size={18} />
-          </BookingButton>
           <span className="mobile-nav-note">Yelahanka New Town, Bengaluru</span>
         </nav>
       </div>

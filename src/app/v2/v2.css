@@ -45,6 +45,25 @@ html:has(.v2-shell) {
   outline-color: var(--peach);
 }
 
+.v2-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: var(--forest-dark);
+  color: var(--cream);
+  font-family: var(--font-sans), var(--font-sans-fallback);
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.v2-skip-link:focus-visible {
+  transform: none;
+}
+
 /* --------------------------------------------------------------------------
    Atmosphere: film grain, a shared photo grade and scroll reveals
    -------------------------------------------------------------------------- */
@@ -432,7 +451,7 @@ html:has(.v2-shell) {
 }
 
 .v2-brand-sub {
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 2.8px;
   text-transform: uppercase;
@@ -620,7 +639,7 @@ html:has(.v2-shell) {
 
 .v2-drawer-eyebrow {
   margin-bottom: 14px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2.6px;
   text-transform: uppercase;
@@ -644,7 +663,7 @@ html:has(.v2-shell) {
 .v2-drawer-index {
   min-width: 22px;
   font-family: var(--font-sans), var(--font-sans-fallback);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.6px;
   color: rgba(245, 241, 232, 0.45);
 }
@@ -747,11 +766,24 @@ html:has(.v2-shell) {
 
 .v2-hero-dot {
   position: relative;
-  width: 28px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: transparent;
+  cursor: pointer;
+}
+
+.v2-hero-pause {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(245, 241, 232, 0.5);
+  border-radius: 999px;
+  background: rgba(46, 29, 17, 0.5);
+  color: var(--cream);
   cursor: pointer;
 }
 
@@ -1647,11 +1679,11 @@ html:has(.v2-shell) {
 }
 
 .v2-copy-btn {
-  padding: 6px 12px;
+  padding: 8px 12px;
   border: 1px solid var(--v2-line-dark);
   border-radius: 999px;
   background: transparent;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -1734,7 +1766,7 @@ html:has(.v2-shell) {
 
 .v2-dialog-kicker {
   margin: 0 0 8px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2.2px;
   text-transform: uppercase;
@@ -1801,7 +1833,7 @@ html:has(.v2-shell) {
 }
 
 .v2-label {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.6px;
   text-transform: uppercase;
@@ -1837,9 +1869,9 @@ html:has(.v2-shell) {
 
 .v2-form-note {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
-  color: var(--muted);
+  color: var(--v2-ink-soft);
 }
 
 .v2-form-note a {
@@ -2964,11 +2996,13 @@ html:has(.v2-shell) {
     right: 22px;
     bottom: auto;
     top: calc(var(--v2-header-h) + 16px);
-    gap: 4px;
+    gap: 2px;
   }
 
-  .v2-hero-dot {
-    width: 22px;
+  .v2-hero-dot,
+  .v2-hero-pause {
+    width: 34px;
+    height: 34px;
   }
 
   .v2-interlude-grid {

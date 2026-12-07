@@ -99,7 +99,7 @@ export function EnquiryButton({
 
           {sent ? (
             <div className="v2-form-success" role="status">
-              <h4>Your enquiry is ready in WhatsApp.</h4>
+              <h3>Your enquiry is ready in WhatsApp.</h3>
               <p>
                 Send the message and our team will confirm your table. If WhatsApp did not open,{" "}
                 <a href={lastUrl} target="_blank" rel="noreferrer">
@@ -150,7 +150,7 @@ export function EnquiryButton({
                     className="v2-select"
                     id={`${baseId}-guests`}
                     name="guests"
-                    defaultValue="4"
+                    defaultValue="3–4 guests"
                   >
                     <option>1–2 guests</option>
                     <option>3–4 guests</option>

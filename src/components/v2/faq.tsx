@@ -29,11 +29,15 @@ export function Faq() {
                 <Plus size={15} />
               </span>
             </button>
-            {expanded && (
-              <div className="v2-faq-a" id={panelId} role="region" aria-labelledby={buttonId}>
-                {item.a}
-              </div>
-            )}
+            <div
+              className="v2-faq-a"
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              hidden={!expanded}
+            >
+              {item.a}
+            </div>
           </div>
         );
       })}

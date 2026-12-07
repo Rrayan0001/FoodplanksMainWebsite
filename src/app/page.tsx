@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Clock3, MapPin, MoveUpRight, Phone } from "lucide-react";
 import {
   Header,
@@ -329,7 +330,7 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap">
           <div className="footer-top">
-            <a className="brand" href="#" aria-label="Food Planks home">
+            <Link className="brand" href="/" aria-label="Food Planks home">
               <Image
                 src="/images/logo-fp.png"
                 alt="Food Planks — Taste of the Town"
@@ -337,7 +338,7 @@ export default function Home() {
                 height={117}
                 className="brand-footer-logo"
               />
-            </a>
+            </Link>
             <p>
               Come hungry.
               <br />
@@ -355,6 +356,9 @@ export default function Home() {
                 The menu <ArrowUpRight size="1em" aria-hidden="true" />
               </a>
               <a href="#visit">Find us</a>
+              <a href="/v2">
+                Explore the new site <ArrowUpRight size="1em" aria-hidden="true" />
+              </a>
             </nav>
           </div>
           <div className="footer-bottom">

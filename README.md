@@ -55,10 +55,10 @@ Set `NEXT_PUBLIC_SITE_URL` to the deployed website origin for absolute social-sh
 ### Mobile & motion upgrade
 
 - Portrait-specific hero image, 15px body copy, 48px primary controls, and safe-area-aware layouts.
-- A mobile Menu / Directions / Find a table bar appears after the hero passes beneath the header.
+- A mobile Menu / Directions / Call bar appears after the hero passes beneath the header.
 - Native scroll-snap gallery with real touch swipes, pagination, and previous/next controls.
 - Gallery dialog code is loaded on demand; expanded photos support directional swipes.
-- A premium welcome intro: hand-drawn wooden planks sketch themselves in peach linework, the wordmark rises, a "Setting your table" loader fills, then the veil lifts. Shows once per tab session, with Skip intro and Escape, background locking + inert content, and full bypass for reduced-motion preferences. Open `/?welcome=stay` to preview it deterministically.
+- A premium welcome intro: a nested sunrise/arch mark draws itself in peach linework, the wordmark rises, a "Setting your table" loader fills, then the veil lifts. Shows once per tab session, with Skip intro and Escape, background locking + inert content, and full bypass for reduced-motion preferences. Open `/?welcome=stay` to preview it deterministically.
 - Line-by-line hero typography, photo reveals, drawn arches, staggered food cards, and animated navigation.
 - A slow moving ribbon and rotating emblem pause offscreen. The ribbon's pause button controls both.
 - Reduced-motion preferences disable ambient effects and preserve immediate content access.
@@ -67,9 +67,16 @@ Set `NEXT_PUBLIC_SITE_URL` to the deployed website origin for absolute social-sh
 
 Mobile and motion overrides live in `src/app/mobile-motion.css`. No animation library is required.
 
+## Two site versions
+
+- `/` is the original single-page site; `/v2` is the multi-page redesign (`/v2/about`, `/v2/menu`, `/v2/banquet`, `/v2/media`).
+- Each version links to the other from its footer, and `/credits` offers a way back to both.
+- "Find your table" / "Call us" use the restaurant phone number on both versions. The v2 "Reserve a table" header button opens the WhatsApp enquiry form; it is the only enquiry entry point on v2 pages.
+- The v2 hero can be paused with its pause/play control; reduced-motion preferences stop rotation entirely.
+
 ## Content and images
 
-Edit restaurant information in `src/lib/restaurant.ts`, page copy in `src/app/page.tsx`, and theme tokens in `src/app/globals.css`. Replace images in `public/images/` to update photography.
+Edit restaurant information in `src/lib/restaurant.ts`, v1 page copy in `src/app/page.tsx`, v2 copy in `src/lib/content.ts`, and theme tokens in `src/app/globals.css` / `src/app/v2/v2.css`. Replace images in `public/images/` to update photography.
 
 See `/credits` for sources. Photography is owner-supplied Food Planks imagery; food cards are cuisine inspiration rather than an asserted menu. Reservations complete externally by phone. Verify operational details before an official launch.
 

@@ -3,7 +3,7 @@ export const reels = [
     src: "/images/reels/reel-01.mp4",
     poster: "/images/reels/reel-01.jpg",
     title:
-      "Food Planks — Taste of the Town — Location: Allalasandra Main Road, Ambedkar Colony, Yelahanka New Town, Bengaluru 560065",
+      "Food Planks — Taste of the Town — Allalasandra Main Road, Ambedkar Colony, Yelahanka New Town, Bengaluru",
   },
   {
     src: "/images/reels/reel-02.mp4",

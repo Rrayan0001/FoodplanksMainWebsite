@@ -513,7 +513,7 @@ a:hover > svg {
   position: absolute;
   bottom: 33px;
   left: 0;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 1.5px;
 }
 .photo-note {
@@ -998,7 +998,7 @@ a:hover > svg {
 }
 .card-coordinates {
   display: block;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 2px;
   color: #727463;
   margin-top: 25px;
@@ -1133,6 +1133,11 @@ a:hover > svg {
 .credits-page {
   max-width: 800px;
   padding-block: 70px;
+}
+.credits-back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 .credits-page > .eyebrow {
   margin-top: 65px;
@@ -1349,7 +1354,7 @@ a:hover > svg {
     height: 54px;
   }
   .brand-sub {
-    font-size: 6px;
+    font-size: 9px;
     letter-spacing: 2.5px;
     margin-top: 3px;
   }
@@ -2034,7 +2039,7 @@ a:hover > svg {
   background: linear-gradient(to top, rgba(8, 25, 16, 0.9), rgba(8, 25, 16, 0.05));
 }
 .reel-card-caption {
-  font-size: 6.5px;
+  font-size: 10px;
   letter-spacing: 1.3px;
   line-height: 1.3;
   color: #f5f2ec;

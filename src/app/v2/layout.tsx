@@ -17,9 +17,12 @@ export const metadata: Metadata = {
 export default function V2Layout({ children }: { children: ReactNode }) {
   return (
     <div className="v2-shell">
+      <a className="v2-skip-link" href="#v2-main">
+        Skip to content
+      </a>
       <V2Motion />
       <SiteHeader />
-      <main>{children}</main>
+      <main id="v2-main">{children}</main>
       <SiteFooter />
       <div className="v2-grain" aria-hidden="true" />
     </div>
