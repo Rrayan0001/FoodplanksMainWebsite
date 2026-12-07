@@ -94,7 +94,7 @@ export function EnquiryButton({
 
           <p className="v2-dialog-intro">
             Tell us when you are coming and how many of you there are. For 12+ guests or a banquet,
-            share the details and we will call you back with options.
+            share the details and we will get back to you with options.
           </p>
 
           {sent ? (

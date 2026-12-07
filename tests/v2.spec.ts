@@ -12,6 +12,7 @@ test("v2 home renders with working gallery, seating tabs, FAQ and enquiry dialog
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
   ).toBeTruthy();
+  await expect(page.locator(".v2-hero-actions a").first()).toHaveAttribute("href", /^tel:/);
 
   await page.getByRole("button", { name: "Spaces", exact: true }).click();
   await expect(page.locator(".v2-gallery-item")).toHaveCount(4);
@@ -26,7 +27,7 @@ test("v2 home renders with working gallery, seating tabs, FAQ and enquiry dialog
 
   await page.getByRole("button", { name: /Where is Food Planks/ }).click();
 
-  await page.getByRole("button", { name: "Find your table" }).first().click();
+  await page.getByRole("button", { name: "Enquire about this space" }).click();
   const dialog = page.locator("dialog.v2-dialog[open]");
   await expect(dialog).toBeVisible();
   await dialog.getByLabel("Full name").fill("Test Guest");

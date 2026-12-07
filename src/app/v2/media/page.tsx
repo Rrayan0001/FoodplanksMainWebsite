@@ -13,7 +13,7 @@ export default function V2MediaPage() {
   return (
     <>
       <PageHero
-        kicker="Press & moments"
+        kicker="Reels & moments"
         title={
           <>
             Media &amp; <em>stories.</em>

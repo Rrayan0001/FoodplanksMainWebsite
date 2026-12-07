@@ -6,15 +6,15 @@ export const gallery = [
     sub: "THE FOOD PLANKS EXTERIOR",
   },
   {
-    src: "/images/food-1.jpg",
-    alt: "A dish served at Food Planks, Yelahanka",
+    src: "/images/exterior-2.jpg",
+    alt: "Open-air wooden seating at Food Planks, Yelahanka",
     title: "Indoors or out",
-    sub: "FOOD AT FOOD PLANKS",
+    sub: "OPEN-AIR SEATING",
   },
   {
     src: "/images/exterior-4.jpg",
     alt: "Wooden hut dining seating at Food Planks, Yelahanka",
     title: "Celebrations, big and small",
-    sub: "INDOOR AND OUTDOOR SEATING",
+    sub: "HUT SEATING",
   },
 ];

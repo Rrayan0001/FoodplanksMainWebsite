@@ -42,8 +42,8 @@ export default function V2BanquetPage() {
 
           <p className="v2-banquet-note">
             Prices are per plate, plus applicable taxes. Inclusions can be customised from the
-            choice lists when you book. Share your date, guest count and event type and we will call
-            you back.
+            choice lists when you book. Share your date, guest count and event type and we will get
+            back to you.
           </p>
 
           <div className="v2-cta-actions v2-actions--spaced">

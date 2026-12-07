@@ -104,7 +104,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Can I host a birthday or private event?",
-    a: "Yes. Food Planks hosts celebrations and private events, with vegetarian and non-vegetarian banquet packages. Share your date, guest count and event type through the enquiry form and we will call you back.",
+    a: "Yes. Food Planks hosts celebrations and private events, with vegetarian and non-vegetarian banquet packages. Share your date, guest count and event type through the enquiry form and we will get back to you with options.",
   },
   {
     q: "What banquet packages are available?",
@@ -150,8 +150,8 @@ export const cuisines: Cuisine[] = [
     name: "Salads & Fast Food",
     tag: "LIGHTER BITES",
     description: "Fresh salads and familiar favourites between meals.",
-    image: "/images/food-1.jpg",
-    alt: "A dish served at Food Planks, Yelahanka",
+    image: "/images/food-4.jpg",
+    alt: "A plated dish served at Food Planks, Yelahanka",
   },
   {
     name: "Beverages",
@@ -197,7 +197,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       price: 849,
       blurb:
         "The middle table: a third snack and main course, hot dessert with ice cream, and the full rice-and-bread service.",
-      image: "/images/food-1.jpg",
+      image: "/images/food-2.jpg",
       includes: [
         "1 welcome drink",
         "3 snacks",
@@ -330,8 +330,8 @@ export const v2Gallery: GalleryItem[] = [
     category: "Spaces",
   },
   {
-    src: "/images/food-1.jpg",
-    alt: "A dish served at Food Planks, Yelahanka",
+    src: "/images/food-4.jpg",
+    alt: "A plated dish served at Food Planks, Yelahanka",
     title: "From the kitchen",
     category: "Food",
   },

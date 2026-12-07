@@ -300,7 +300,7 @@ export default function Home() {
                   <Clock3 size={18} />
                   <p>
                     {restaurant.hours}
-                    <span>Confirm directly before you visit</span>
+                    <span>Hours change with the season</span>
                   </p>
                 </div>
                 <div>

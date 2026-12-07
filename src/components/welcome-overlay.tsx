@@ -87,7 +87,7 @@ export default function WelcomeOverlay() {
       // Rendering null keeps this component mounted, so effect cleanup won't
       // run — restore background interactivity here instead of on unmount.
       document
-        .querySelectorAll<HTMLElement>("header, main, footer, .mobile-actions")
+        .querySelectorAll<HTMLElement>("header, main, footer, .mobile-actions, .skip-link")
         .forEach((element) => {
           element.inert = false;
         });
@@ -114,7 +114,7 @@ export default function WelcomeOverlay() {
     }
     const stay = new URLSearchParams(window.location.search).get("welcome") === "stay";
     const background = Array.from(
-      document.querySelectorAll<HTMLElement>("header, main, footer, .mobile-actions"),
+      document.querySelectorAll<HTMLElement>("header, main, footer, .mobile-actions, .skip-link"),
     );
     const previous = background.map((element) => element.inert);
     background.forEach((element) => {

@@ -187,7 +187,7 @@ export function BanquetShowcase({ variant = "page" }: { variant?: "page" | "home
                 Call to plan <ArrowUpRight size={16} />
               </a>
               <Link className="v2-btn v2-btn--outline" href="/v2/menu#banquet" onClick={close}>
-                See the full menu
+                See the banquet menu
               </Link>
             </div>
           </div>

@@ -39,8 +39,8 @@ export default function Credits() {
       </p>
       <p>
         Menu links lead to Food Planks’ published Zomato listing. No Zomato booking page was found,
-        so table enquiries use the restaurant’s phone number. This website does not process or
-        confirm reservations.
+        so table enquiries use the restaurant’s phone number or WhatsApp. This website does not
+        process or confirm reservations.
       </p>
       <Image
         src="/images/logo-fp.jpg"

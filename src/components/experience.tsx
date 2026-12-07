@@ -97,7 +97,7 @@ export function Header() {
   useEffect(() => {
     if (!open) return;
     const background = Array.from(
-      document.querySelectorAll<HTMLElement>("main, footer, .mobile-actions"),
+      document.querySelectorAll<HTMLElement>("main, footer, .mobile-actions, .skip-link"),
     );
     const previous = background.map((element) => element.inert);
     background.forEach((element) => {
