@@ -105,7 +105,7 @@ export default function V2AboutPage() {
               Come with family, friends or a crowd. There is parking on site, children are welcome,
               and celebrations are part of the everyday here.
             </p>
-            <Link href="/v2/menu" className="v2-link-arrow">
+            <Link href="/menu" className="v2-link-arrow">
               See the menu <ArrowUpRight size={16} />
             </Link>
           </div>
@@ -189,7 +189,7 @@ export default function V2AboutPage() {
           </div>
           <div className="v2-cta-actions">
             <EnquiryButton className="v2-btn v2-btn--peach">Plan a celebration</EnquiryButton>
-            <Link href="/v2/menu#banquet" className="v2-btn v2-btn--ghost">
+            <Link href="/menu#banquet" className="v2-btn v2-btn--ghost">
               Banquet packages
             </Link>
           </div>

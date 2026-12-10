@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Food Planks /v2
+   Food Planks
    A multi-page restaurant site in the Food Planks identity: cream paper,
-   walnut brown, peach and rust. Namespaced under .v2-shell so it can live
-   alongside the existing single-page site.
+   walnut brown, peach and rust. Namespaced under .v2-shell.
    ========================================================================== */
 
 html:has(.v2-shell) {

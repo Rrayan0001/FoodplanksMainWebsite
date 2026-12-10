@@ -1,382 +1,318 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Clock3, MapPin, MoveUpRight, Phone } from "lucide-react";
-import {
-  Header,
-  Reveal,
-  FlavourMenu,
-  Gallery,
-  BookingButton,
-  MotionRibbon,
-  MobileActions,
-} from "@/components/experience";
-import { HeroImage } from "@/components/hero-image";
-import { ReelsStrip } from "@/components/reels";
-import { HashScroll } from "@/components/hash-scroll";
-import WelcomeOverlay from "@/components/welcome-overlay";
-import { BrandStar } from "@/components/brand-star";
+import { ArrowDown, ArrowUpRight, PartyPopper, Trees, Users, UtensilsCrossed } from "lucide-react";
+import { cuisines } from "@/lib/content";
 import { restaurant } from "@/lib/restaurant";
+import { AmbientVideo } from "@/components/v2/ambient-video";
+import { BanquetShowcase } from "@/components/v2/banquet-showcase";
+import { Faq } from "@/components/v2/faq";
+import { GalleryView } from "@/components/v2/gallery-view";
+import { HeroSlideshow } from "@/components/v2/hero-slideshow";
+import { SeatingTabs } from "@/components/v2/seating-tabs";
 
-export default function Home() {
+const features = [
+  {
+    icon: Trees,
+    title: "Wood & warm lights",
+    text: "A wooden-themed room with string lights, flowers and murals, indoors and out.",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "A menu for everyone",
+    text: "North Indian, Continental, Chinese, seafood, biryani, salads and more.",
+  },
+  {
+    icon: PartyPopper,
+    title: "Celebrations welcome",
+    text: "Birthdays, family functions, corporate evenings and banquet packages.",
+  },
+  {
+    icon: Users,
+    title: "Family friendly",
+    text: "Children welcome, parking available, and space for groups big and small.",
+  },
+];
+
+export default function V2HomePage() {
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <HashScroll />
-      <WelcomeOverlay />
-      <Header />
-      <main id="main">
-        <section className="hero" aria-labelledby="hero-title">
-          <HeroImage />
-          <div className="hero-shade" />
-          <div className="hero-content wrap">
-            <div className="eyebrow hero-eyebrow">
-              <span className="little-star">
-                <BrandStar />
-              </span>{" "}
-              A WOODEN-THEMED ESCAPE IN YELAHANKA
-            </div>
-            <h1 id="hero-title">
-              <span className="hero-line">
-                <span>Gather round.</span>
-              </span>
-              <span className="hero-line">
-                <em>Stay a while.</em>
-              </span>
-            </h1>
-            <p>
-              A cosy, wood-and-lights restaurant
-              <br />
-              with a menu for the whole table.
-            </p>
-            <div className="hero-actions">
-              <BookingButton className="button button-peach">
-                Find your table <ArrowUpRight size={18} />
-              </BookingButton>
-              <a className="hero-menu-link" href="#flavours">
-                A taste of Food Planks{" "}
-                <span>
-                  <ArrowUpRight size={20} aria-hidden="true" />
-                </span>
-              </a>
-            </div>
-          </div>
-          <div className="hero-bottom wrap">
-            <a href="#story" className="scroll-cue">
-              <span>
-                <ArrowDown size={16} />
-              </span>{" "}
-              GOOD THINGS AWAIT
+      <section className="v2-hero" aria-label="Welcome to Food Planks">
+        <HeroSlideshow />
+        <div className="v2-hero-overlay" />
+        <div className="wrap v2-hero-content">
+          <span className="v2-location-pill">
+            <span className="v2-location-dot" aria-hidden="true" />
+            Yelahanka New Town, Bengaluru
+          </span>
+          <h1 className="v2-hero-title">
+            Gather round.
+            <br />
+            <em>Stay a while.</em>
+          </h1>
+          <p className="v2-hero-sub">
+            A cosy, wood-and-lights restaurant with a menu for the whole table.
+          </p>
+          <div className="v2-hero-actions">
+            <a
+              className="v2-btn v2-btn--peach"
+              href={restaurant.contactUrl}
+              aria-label={`Call ${restaurant.phone} to enquire about a table`}
+            >
+              Find your table
             </a>
-            <p>
-              YELAHANKA NEW TOWN, BENGALURU <span>13.0878° N · 77.5904° E</span>
-            </p>
-          </div>
-          <a className="round-stamp" href="#story" aria-label="Discover the Food Planks feeling">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <path id="stamp-circle" d="M60,60m-44,0a44,44 0 1,1 88,0a44,44 0 1,1 -88,0" />
-              </defs>
-              <text>
-                <textPath href="#stamp-circle" textLength="273">
-                  FAMILY · FRIENDS · FOOD ·{" "}
-                </textPath>
-              </text>
-            </svg>
-            <span className="stamp-center">
-              <span className="stamp-word">
-                Food
-                <br />
-                Planks
-              </span>
-            </span>
-          </a>
-        </section>
-
-        <MotionRibbon />
-
-        <section id="story" className="story section-light section-space">
-          <div className="wrap story-grid">
-            <Reveal className="story-images">
-              <div className="story-photo">
-                <Image
-                  src="/images/exterior-3.jpg"
-                  alt="Wooden seating and warm lights at Food Planks, Yelahanka"
-                  fill
-                  sizes="(max-width: 760px) 85vw, 40vw"
-                />
-              </div>
-              <div className="story-detail">
-                <Image
-                  src="/images/drinks-upright.jpg"
-                  alt="Colourful cocktails and mocktails on the table at Food Planks, Yelahanka"
-                  fill
-                  sizes="(max-width: 760px) 42vw, 18vw"
-                />
-              </div>
-              <span className="image-caption">A TABLE MADE FOR GATHERING</span>
-              <span className="photo-note">
-                good food.
-                <br />
-                <em>good company.</em>
-              </span>
-            </Reveal>
-            <Reveal className="story-copy">
-              <p className="eyebrow">
-                <span className="line" /> THE FOOD PLANKS FEELING
-              </p>
-              <h2>
-                Wood, warmth and
-                <br />
-                room for <em>everyone.</em>
-              </h2>
-              <p className="body-copy">
-                Food Planks is a wooden-themed restaurant in Yelahanka New Town, with string lights,
-                flowers and murals, and seats both indoors and out.
-              </p>
-              <p className="body-copy">
-                The menu moves between North Indian, Continental and Chinese, with seafood, biryani
-                and salads too. Come with family, friends or a crowd; celebrations are welcome.
-              </p>
-              <a className="text-link" href="#visit">
-                Meet us at Food Planks <ArrowUpRight size={18} />
-              </a>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="flavours" className="flavours section-space">
-          <div className="wrap">
-            <Reveal className="section-heading">
-              <div>
-                <p className="eyebrow">
-                  <span className="line" /> A MENU FOR EVERYONE
-                </p>
-                <h2>
-                  Something for
-                  <br />
-                  <em>every plate.</em>
-                </h2>
-              </div>
-              <p>
-                North Indian, Continental and Chinese.
-                <br />
-                Seafood, biryani and more.
-              </p>
-            </Reveal>
-            <FlavourMenu />
-            <div className="menu-footer">
-              <p>
-                A little cuisine inspiration. Discover current dishes and prices in the full menu.
-              </p>
-              <a
-                href={restaurant.menuUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="button button-outline"
-              >
-                Explore the full menu <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="interlude" aria-label="Pull up a chair">
-          <Image
-            src="/images/exterior-4.jpg"
-            alt="Evening at the wooden hut seating of Food Planks, Yelahanka"
-            fill
-            sizes="100vw"
-          />
-          <div className="interlude-shade" />
-          <Reveal className="interlude-copy">
-            <span className="eyebrow">PULL UP A CHAIR</span>
-            <h2>
-              Room for
-              <br />
-              <em>one more plate.</em>
-            </h2>
-            <span className="interlude-star" aria-hidden="true">
-              <BrandStar />
-            </span>
-          </Reveal>
-          <span className="interlude-caption">A MOOD WORTH MAKING TIME FOR</span>
-        </section>
-
-        <section id="moments" className="moments section-light section-space">
-          <div className="wrap">
-            <Reveal className="section-heading">
-              <div>
-                <p className="eyebrow">
-                  <span className="line" /> GATHER, EAT, STAY
-                </p>
-                <h2>
-                  Bring your people.
-                  <br />
-                  <em>Take your time.</em>
-                </h2>
-              </div>
-              <p>
-                A family lunch. A birthday.
-                <br />
-                Or just a Tuesday dinner out.
-                <br />
-                There’s always a reason to gather.
-              </p>
-            </Reveal>
-            <Gallery />
-            <div className="moments-bottom">
-              <span>GOOD FOOD IS A REASON. GOOD COMPANY IS THE OCCASION.</span>
-              <span className="tiny-flower" aria-hidden="true">
-                <BrandStar />
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="reels"
-          className="reels section-light section-space"
-          aria-label="Food Planks reels"
-        >
-          <div className="wrap">
-            <Reveal className="section-heading">
-              <div>
-                <p className="eyebrow">
-                  <span className="line" /> THE FEED ON THE PLATE
-                </p>
-                <h2>
-                  The reels.
-                  <br />
-                  <em>Straight from the feed.</em>
-                </h2>
-                <p>Watch the moments you follow — now playing here at Food Planks.</p>
-              </div>
-            </Reveal>
-            <ReelsStrip />
-          </div>
-        </section>
-
-        <section id="visit" className="visit section-space">
-          <div className="wrap visit-grid">
-            <Reveal className="visit-copy">
-              <p className="eyebrow">
-                <span className="line" /> WE’LL SAVE YOU A SEAT
-              </p>
-              <h2>
-                Let’s make
-                <br />a little <em>time.</em>
-              </h2>
-              <p>
-                Your next good memory could start
-                <br />
-                with a table at Food Planks.
-              </p>
-              <BookingButton className="button button-peach">
-                Plan your visit <ArrowUpRight size={18} />
-              </BookingButton>
-              <span className="booking-note">Call to plan your table</span>
-            </Reveal>
-            <Reveal className="visit-card">
-              <span className="visit-star" aria-hidden="true">
-                <BrandStar />
-              </span>
-              <span className="eyebrow">FIND YOUR WAY</span>
-              <h3>
-                Come find
-                <br />
-                your table.
-              </h3>
-              <div className="visit-details">
-                <div>
-                  <MapPin size={18} />
-                  <p>
-                    {restaurant.address}
-                    <span>Karnataka, India</span>
-                  </p>
-                </div>
-                <div>
-                  <Clock3 size={18} />
-                  <p>
-                    {restaurant.hours}
-                    <span>Hours change with the season</span>
-                  </p>
-                </div>
-                <div>
-                  <Phone size={18} />
-                  <p>
-                    <a href={restaurant.contactUrl}>{restaurant.phone}</a>
-                    <span>
-                      <a href="tel:+919901178899">{restaurant.phoneSecondary}</a>
-                    </span>
-                  </p>
-                </div>
-              </div>
-              <a
-                className="text-link"
-                href={restaurant.directionsUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Get directions <MoveUpRight size={19} />
-              </a>
-              <span className="card-coordinates">13.0878° N &nbsp; / &nbsp; 77.5904° E</span>
-            </Reveal>
-          </div>
-        </section>
-      </main>
-      <MobileActions />
-      <footer className="footer">
-        <div className="wrap">
-          <div className="footer-top">
-            <Link className="brand" href="/" aria-label="Food Planks home">
-              <Image
-                src="/images/logo-fp.png"
-                alt="Food Planks — Taste of the Town"
-                width={148}
-                height={117}
-                className="brand-footer-logo"
-              />
+            <Link href="/menu" className="v2-btn v2-btn--ghost">
+              A taste of Food Planks
             </Link>
-            <p>
-              Come hungry.
-              <br />
-              <em>Leave a little happier.</em>
-            </p>
-            <a className="back-top" href="#">
-              BACK TO TOP <ArrowUpRight size={18} />
-            </a>
           </div>
-          <div className="footer-links">
-            <span>FAMILY · FRIENDS · FOOD</span>
-            <nav aria-label="Footer navigation">
-              <a href="#story">Our story</a>
-              <a href={restaurant.menuUrl} target="_blank" rel="noreferrer">
-                The menu <ArrowUpRight size="1em" aria-hidden="true" />
-              </a>
-              <a href="#visit">Find us</a>
-              <a href="/v2">
-                Explore the new site <ArrowUpRight size="1em" aria-hidden="true" />
-              </a>
-            </nav>
-          </div>
-          <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Food Planks, Yelahanka</span>
-            <span>Gather round. Stay a while.</span>
-            <span className="footer-social">
-              <a href={restaurant.facebookUrl} target="_blank" rel="noreferrer">
-                Facebook
-              </a>{" "}
-              ·{" "}
-              <a href={restaurant.xUrl} target="_blank" rel="noreferrer">
-                X
-              </a>{" "}
-              · <a href="/credits">Sources & image credits</a>
-            </span>
+          <div className="v2-hero-facts">
+            <div className="v2-hero-fact">
+              <span className="v2-hero-fact-value">Multi-cuisine</span>
+              <span className="v2-hero-fact-label">North Indian to biryani</span>
+            </div>
+            <div className="v2-hero-fact">
+              <span className="v2-hero-fact-value">Indoor & outdoor</span>
+              <span className="v2-hero-fact-label">Hut-style seating</span>
+            </div>
+            <div className="v2-hero-fact">
+              <span className="v2-hero-fact-value">Open daily</span>
+              <span className="v2-hero-fact-label">Confirm hours when booking</span>
+            </div>
           </div>
         </div>
-      </footer>
+        <a href="#story" className="v2-scroll-cue">
+          <span>Good things await</span>
+          <ArrowDown size={14} />
+        </a>
+      </section>
+
+      <section id="story" className="v2-section v2-section--cream">
+        <div className="wrap v2-story-grid">
+          <div className="v2-story-media">
+            <div className="v2-story-photo v2-story-photo--main">
+              <Image
+                src="/images/exterior-3.jpg"
+                alt="Wooden seating and warm lights at Food Planks, Yelahanka"
+                fill
+                sizes="(max-width: 760px) 100vw, 45vw"
+              />
+              <span className="v2-story-caption">A table made for gathering</span>
+            </div>
+            <div className="v2-story-photo v2-story-photo--detail">
+              <Image
+                src="/images/drinks-upright.jpg"
+                alt="Colourful cocktails and mocktails on the table at Food Planks"
+                fill
+                sizes="20vw"
+              />
+            </div>
+            <span className="v2-story-note">
+              good food.
+              <br />
+              <em>good company.</em>
+            </span>
+          </div>
+
+          <div className="v2-story-copy">
+            <p className="v2-kicker">The Food Planks feeling</p>
+            <h2 className="v2-h2">
+              Wood, warmth and room for <em>everyone.</em>
+            </h2>
+            <p className="v2-lead">
+              Food Planks is a wooden-themed restaurant in Yelahanka New Town, with string lights,
+              flowers and murals, and seats both indoors and out.
+            </p>
+            <p className="v2-lead">
+              The menu moves between North Indian, Continental and Chinese, with seafood, biryani
+              and salads too. Come with family, friends or a crowd; celebrations are welcome.
+            </p>
+            <Link href="/about" className="v2-link-arrow">
+              Meet us at Food Planks <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-interlude" aria-labelledby="v2-interlude-title">
+        <div className="wrap v2-interlude-grid">
+          <AmbientVideo
+            src="/images/reels/reel-02.mp4"
+            poster="/images/reels/reel-02.jpg"
+            alt="Open-air garden seating and hut dining at Food Planks"
+          />
+          <div className="v2-interlude-copy">
+            <p className="v2-kicker">A mood worth making time for</p>
+            <h2 id="v2-interlude-title" className="v2-h2">
+              Step inside <em>the evening.</em>
+            </h2>
+            <p className="v2-lead">
+              String lights, wooden huts and a garden table. This is what a slow dinner at Food
+              Planks feels like.
+            </p>
+            <Link href="/media" className="v2-link-arrow">
+              See the reels <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-section v2-section--paper">
+        <div className="wrap">
+          <div className="v2-section-head">
+            <div>
+              <p className="v2-kicker">Why we&apos;re special</p>
+              <h2 className="v2-h2">
+                Made for <em>gathering.</em>
+              </h2>
+            </div>
+            <p className="v2-lead">
+              A wooden room, a long menu and enough space for the whole family.
+            </p>
+          </div>
+
+          <div className="v2-feature-grid">
+            {features.map((feature) => (
+              <article className="v2-feature-card" key={feature.title}>
+                <span className="v2-feature-icon" aria-hidden="true">
+                  <feature.icon size={20} />
+                </span>
+                <h3 className="v2-feature-title">{feature.title}</h3>
+                <p className="v2-feature-text">{feature.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-section v2-section--forest">
+        <div className="wrap">
+          <div className="v2-section-head">
+            <div>
+              <p className="v2-kicker">On the menu</p>
+              <h2 className="v2-h2">
+                Something for <em>every plate.</em>
+              </h2>
+            </div>
+            <Link href="/menu" className="v2-link-arrow">
+              Explore the menu <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+          <div className="v2-highlight-grid">
+            {cuisines.slice(0, 3).map((item) => (
+              <Link key={item.name} href="/menu" className="v2-highlight-card">
+                <div className="v2-highlight-media">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                  />
+                </div>
+                <div className="v2-highlight-body">
+                  <span className="v2-highlight-tag">{item.tag}</span>
+                  <h3 className="v2-highlight-title">{item.name}</h3>
+                  <p className="v2-highlight-text">{item.description}</p>
+                  <span className="v2-highlight-more">
+                    See more <ArrowUpRight size={12} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-section v2-section--cream">
+        <div className="wrap">
+          <div className="v2-section-head">
+            <div>
+              <p className="v2-kicker">Photo gallery</p>
+              <h2 className="v2-h2">
+                Explore our <em>moments.</em>
+              </h2>
+            </div>
+            <Link href="/media" className="v2-link-arrow">
+              Reels &amp; gallery <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <GalleryView />
+        </div>
+      </section>
+
+      <section className="v2-section v2-section--deep">
+        <div className="wrap">
+          <div className="v2-section-head">
+            <div>
+              <p className="v2-kicker">Indoor &amp; outdoor</p>
+              <h2 className="v2-h2">
+                Find your <em>corner.</em>
+              </h2>
+            </div>
+            <p className="v2-lead">
+              A garden table, a hut for the group, or a warm room inside. Pick the evening you want.
+            </p>
+          </div>
+          <SeatingTabs />
+        </div>
+      </section>
+
+      <section className="v2-section v2-feast" aria-labelledby="v2-feast-title">
+        <div className="wrap">
+          <div className="v2-section-head">
+            <div>
+              <p className="v2-kicker">Banquet menus</p>
+              <h2 id="v2-feast-title" className="v2-h2">
+                A table for <em>the whole occasion.</em>
+              </h2>
+            </div>
+            <p className="v2-lead">
+              Per-plate menus for celebrations and private events, in vegetarian and non-vegetarian
+              spreads.
+            </p>
+          </div>
+          <BanquetShowcase variant="home" />
+        </div>
+      </section>
+
+      <section id="faq" className="v2-section v2-section--cream">
+        <div className="wrap">
+          <div className="v2-center-head">
+            <p className="v2-kicker">Good to know</p>
+            <h2 className="v2-h2">
+              Frequently asked <em>questions.</em>
+            </h2>
+          </div>
+          <Faq />
+        </div>
+      </section>
+
+      <section className="v2-section v2-section--forest">
+        <div className="wrap v2-cta-inner">
+          <div>
+            <p className="v2-kicker">We&apos;ll save you a seat</p>
+            <h2 className="v2-h2">
+              Let&apos;s make a little <em>time.</em>
+            </h2>
+          </div>
+          <div className="v2-cta-actions">
+            <a
+              className="v2-btn v2-btn--peach"
+              href={restaurant.contactUrl}
+              aria-label={`Call ${restaurant.phone} to plan your visit`}
+            >
+              Call us
+            </a>
+            <a
+              className="v2-btn v2-btn--ghost"
+              href={restaurant.directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Get directions
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

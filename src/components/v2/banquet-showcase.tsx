@@ -130,7 +130,7 @@ export function BanquetShowcase({ variant = "page" }: { variant?: "page" | "home
 
       {variant === "home" ? (
         <div className="v2-showcase-foot">
-          <Link href="/v2/banquet" className="v2-link-arrow">
+          <Link href="/banquet" className="v2-link-arrow">
             All banquet menus <ArrowUpRight size={16} />
           </Link>
         </div>
@@ -186,7 +186,7 @@ export function BanquetShowcase({ variant = "page" }: { variant?: "page" | "home
               <a className="v2-btn v2-btn--peach" href={restaurant.contactUrl}>
                 Call to plan <ArrowUpRight size={16} />
               </a>
-              <Link className="v2-btn v2-btn--outline" href="/v2/menu#banquet" onClick={close}>
+              <Link className="v2-btn v2-btn--outline" href="/menu#banquet" onClick={close}>
                 See the banquet menu
               </Link>
             </div>

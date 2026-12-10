@@ -3,17 +3,14 @@ import Image from "next/image";
 import { restaurant } from "@/lib/restaurant";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Sources & image credits — Food Planks" };
+export const metadata: Metadata = { title: "Sources & image credits" };
 
 export default function Credits() {
   return (
-    <main className="credits-page wrap">
+    <div className="credits-page wrap">
       <nav className="credits-back" aria-label="Back to the site">
         <Link className="text-link" href="/">
-          ← Original site
-        </Link>
-        <Link className="text-link" href="/v2">
-          ← New website
+          ← Back to Food Planks
         </Link>
       </nav>
       <p className="eyebrow">THE DETAILS BEHIND THE DESIGN</p>
@@ -71,6 +68,6 @@ export default function Credits() {
       <p>
         Typography: Cormorant Garamond and DM Sans, distributed through Google Fonts. Icons: Lucide.
       </p>
-    </main>
+    </div>
   );
 }

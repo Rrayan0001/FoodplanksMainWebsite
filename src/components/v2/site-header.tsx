@@ -9,10 +9,10 @@ import { restaurant } from "@/lib/restaurant";
 import { EnquiryButton } from "./enquiry-button";
 
 const links = [
-  { href: "/v2", label: "Home" },
-  { href: "/v2/about", label: "About" },
-  { href: "/v2/menu", label: "The Menu" },
-  { href: "/v2/media", label: "Media" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/menu", label: "The Menu" },
+  { href: "/media", label: "Media" },
 ];
 
 export function SiteHeader() {
@@ -20,7 +20,7 @@ export function SiteHeader() {
   const drawerRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isHome = pathname === "/v2";
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -30,7 +30,7 @@ export function SiteHeader() {
   }, []);
 
   function isCurrent(href: string) {
-    return href === "/v2" ? pathname === "/v2" : pathname.startsWith(href);
+    return href === "/" ? pathname === "/" : pathname.startsWith(href);
   }
 
   function openDrawer() {
@@ -55,7 +55,7 @@ export function SiteHeader() {
     >
       <div className="wrap v2-header-inner">
         <Link
-          href="/v2"
+          href="/"
           className="v2-brand"
           aria-label="Food Planks home"
           onClick={handleBrandClick}

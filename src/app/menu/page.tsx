@@ -99,7 +99,7 @@ export default function V2MenuPage() {
 
           <div className="v2-cta-actions v2-actions--spaced">
             <EnquiryButton className="v2-btn v2-btn--peach">Enquire about a banquet</EnquiryButton>
-            <Link href="/v2/banquet" className="v2-btn v2-btn--ghost">
+            <Link href="/banquet" className="v2-btn v2-btn--ghost">
               Compare banquet menus <ArrowUpRight size={16} />
             </Link>
           </div>

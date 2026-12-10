@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { V2Motion } from "@/components/v2/motion";
+import { SiteFooter } from "@/components/v2/site-footer";
+import { SiteHeader } from "@/components/v2/site-header";
+import WelcomeOverlay from "@/components/welcome-overlay";
 import "./globals.css";
-import "./mobile-motion.css";
 import "./welcome.css";
+import "./v2.css";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -18,7 +22,10 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
   ),
-  title: "Food Planks — Multi-cuisine restaurant in Yelahanka New Town, Bengaluru",
+  title: {
+    default: "Food Planks — Multi-cuisine restaurant in Yelahanka New Town, Bengaluru",
+    template: "%s · Food Planks",
+  },
   description:
     "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town. North Indian, Continental, Chinese, seafood and more.",
   openGraph: {
@@ -51,7 +58,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className="v2-shell">
+          <a className="v2-skip-link" href="#v2-main">
+            Skip to content
+          </a>
+          <V2Motion />
+          <SiteHeader />
+          <main id="v2-main">{children}</main>
+          <SiteFooter />
+          <div className="v2-grain" aria-hidden="true" />
+        </div>
+        <WelcomeOverlay />
+      </body>
     </html>
   );
 }

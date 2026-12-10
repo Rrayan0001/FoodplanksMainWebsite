@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="v2-footer-top">
           <div>
-            <Link href="/v2" className="v2-footer-brand">
+            <Link href="/" className="v2-footer-brand">
               <Image
                 src="/images/logo-fp.png"
                 alt="Food Planks"
@@ -38,12 +38,11 @@ export function SiteFooter() {
           <div>
             <h3 className="v2-footer-heading">Quick links</h3>
             <div className="v2-footer-links">
-              <Link href="/v2/about">About us</Link>
-              <Link href="/v2/menu">The menu</Link>
-              <Link href="/v2/banquet">Banquet menus</Link>
-              <Link href="/v2/media">Media</Link>
-              <Link href="/v2#faq">FAQ</Link>
-              <Link href="/">Original site</Link>
+              <Link href="/about">About us</Link>
+              <Link href="/menu">The menu</Link>
+              <Link href="/banquet">Banquet menus</Link>
+              <Link href="/media">Media</Link>
+              <Link href="/#faq">FAQ</Link>
             </div>
           </div>
 

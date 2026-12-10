@@ -1,12 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("v2 home renders with working gallery, seating tabs, FAQ and enquiry dialog", async ({
+test("home renders with working gallery, seating tabs, FAQ and enquiry dialog", async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/v2");
+  await page.goto("/");
   await expect(page).toHaveTitle(/Food Planks/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Gather round.");
   expect(
@@ -40,10 +40,10 @@ test("v2 home renders with working gallery, seating tabs, FAQ and enquiry dialog
     const drawer = page.locator("dialog.v2-drawer");
     await expect(drawer).toBeVisible();
     await drawer.getByRole("link", { name: "About" }).click();
-    await expect(page).toHaveURL(/\/v2\/about$/);
+    await expect(page).toHaveURL(/\/about$/);
   } else {
     await page.getByRole("link", { name: "The Menu" }).first().click();
-    await expect(page).toHaveURL(/\/v2\/menu$/);
+    await expect(page).toHaveURL(/\/menu$/);
     await page.getByRole("button", { name: "Non-vegetarian" }).click();
     await expect(page.getByText("₹1050")).toBeVisible();
   }
@@ -51,11 +51,11 @@ test("v2 home renders with working gallery, seating tabs, FAQ and enquiry dialog
   expect(errors).toEqual([]);
 });
 
-test("v2 banquet showcase filters, opens summaries and is linked from home", async ({ page }) => {
-  await page.goto("/v2");
+test("banquet showcase filters, opens summaries and is linked from home", async ({ page }) => {
+  await page.goto("/");
   await expect(page.locator(".v2-feast .v2-showcase-card")).toHaveCount(3);
   await page.getByRole("link", { name: "All banquet menus" }).click();
-  await expect(page).toHaveURL(/\/v2\/banquet$/);
+  await expect(page).toHaveURL(/\/banquet$/);
   await expect(page.locator(".v2-showcase-card")).toHaveCount(6);
 
   await page.getByRole("button", { name: "Non-vegetarian", exact: true }).click();
@@ -69,8 +69,8 @@ test("v2 banquet showcase filters, opens summaries and is linked from home", asy
   await expect(dialog).toBeHidden();
 });
 
-test("v2 pages pass basic accessibility checks", async ({ page }) => {
-  for (const path of ["/v2", "/v2/about", "/v2/menu", "/v2/media", "/v2/banquet"]) {
+test("pages pass basic accessibility checks", async ({ page }) => {
+  for (const path of ["/", "/about", "/menu", "/media", "/banquet"]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

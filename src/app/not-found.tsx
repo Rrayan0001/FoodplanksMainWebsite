@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="not-found">
+    <div className="not-found">
       <span className="eyebrow">A LITTLE DETOUR</span>
       <h1>
         This table
@@ -14,6 +14,6 @@ export default function NotFound() {
       <Link href="/" className="button button-peach">
         Back to Food Planks <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
-    </main>
+    </div>
   );
 }

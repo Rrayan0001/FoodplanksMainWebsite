@@ -1,4 +1,4 @@
-// Editorial content for the /v2 site, built only from verified Food Planks
+// Editorial content for the site, built only from verified Food Planks
 // material (docs/foodplanks.md, docs/menu-data-whatsapp-images.md and
 // src/lib/restaurant.ts). Nothing here is invented; unverified values such as
 // the pincode, exact hours, ratings and cost-for-two are deliberately absent.
