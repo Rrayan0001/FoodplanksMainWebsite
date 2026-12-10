@@ -37,7 +37,7 @@ try {
     });
     await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     await page.goto(process.env.PERF_URL || "http://127.0.0.1:3000");
-    await page.waitForTimeout(3500);
+    await page.waitForTimeout(4500);
     runs.push(
       await page.evaluate(() => ({
         lcpMs: Math.round(window.__metrics.lcp),
@@ -48,7 +48,7 @@ try {
             .reduce((total, item) => total + item.transferSize, 0) / 1024,
         ),
         pageHeight: document.documentElement.scrollHeight,
-        bodyCopyPx: getComputedStyle(document.querySelector(".body-copy")).fontSize,
+        heroTitlePx: getComputedStyle(document.querySelector(".v2-hero-title")).fontSize,
       })),
     );
     await context.close();

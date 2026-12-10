@@ -54,28 +54,30 @@ export const seatingAreas: SeatingArea[] = [
 export type HeroSlide = {
   src: string;
   alt: string;
+  /** Focal point for the wide hero crop; portrait sources need per-slide framing. */
+  position?: string;
 };
 
 export const heroSlides: HeroSlide[] = [
   {
     src: "/images/hero-sunset.jpg",
     alt: "The wooden Food Planks restaurant exterior at sunset in Yelahanka",
+    position: "center 45%",
   },
   {
-    src: "/images/exterior-1.jpg",
-    alt: "Food Planks wooden exterior and garden path in Yelahanka",
-  },
-  {
-    src: "/images/food-4.jpg",
-    alt: "A dish served at Food Planks, Yelahanka",
+    src: "/images/exterior-2.jpg",
+    alt: "Warm wooden dining hall with tables and bamboo screens at Food Planks",
+    position: "center 52%",
   },
   {
     src: "/images/drinks-upright.jpg",
     alt: "Colourful cocktails and mocktails on the table at Food Planks",
+    position: "center 58%",
   },
   {
     src: "/images/exterior-4.jpg",
     alt: "Wooden hut dining seating at Food Planks, Yelahanka",
+    position: "center 42%",
   },
 ];
 

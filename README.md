@@ -45,25 +45,13 @@ Set `NEXT_PUBLIC_SITE_URL` to the deployed website origin for absolute social-sh
 
 ## Features
 
-- Responsive cinematic hero and sticky navigation.
-- Accessible mobile navigation, keyboard-operable cuisine filters, native-dialog image gallery, Escape-to-close and focus restoration.
+- Multi-page site: cinematic slideshow hero, about, menu, banquet menus, and media (reels + photo gallery), with a shared sticky header, mobile drawer navigation, and footer.
+- Accessible dialogs throughout (enquiry form, gallery and reel lightboxes, banquet summaries) with Escape-to-close and focus handling; keyboard-operable gallery, seating tabs, and banquet filters.
 - Scroll reveals, hover effects, reduced-motion support, and progressive enhancement for content visibility.
-- Real menu link to Food Planks’ published Zomato listing and phone reservations.
+- Real menu link to Food Planks’ published Zomato listing and phone/WhatsApp enquiries.
 - Google Maps directions using the listed restaurant coordinates.
-- SEO metadata, social sharing image, custom SVG icon, and a custom 404 page.
-
-### Mobile & motion upgrade
-
-- Portrait-specific hero image, 15px body copy, 48px primary controls, and safe-area-aware layouts.
-- A mobile Menu / Directions / Call bar appears after the hero passes beneath the header.
-- Native scroll-snap gallery with real touch swipes, pagination, and previous/next controls.
-- Gallery dialog code is loaded on demand; expanded photos support directional swipes.
-- A premium welcome intro: the emblem's wavy bands stroke-draw in from the outside in (gold, cream and orange, traced from the logo artwork), the centre mound pops, the Food Planks lockup rises, a "Setting your table" loader fills, then the veil lifts. Shows once per tab session, with Skip intro and Escape, background locking + inert content, and full bypass for reduced-motion preferences. Open `/?welcome=stay` to preview it deterministically.
-- Line-by-line hero typography, photo reveals, drawn arches, staggered food cards, and animated navigation.
-- A slow moving ribbon and rotating emblem pause offscreen. The ribbon's pause button controls both.
-- Reduced-motion preferences disable ambient effects and preserve immediate content access.
-- Fixed-body overlay scroll locking and focus restoration; background content is inert while navigation is open.
-- Scroll progress and section highlighting; subtle scroll-linked photo depth on supported desktop browsers.
+- SEO metadata, sitemap and robots generated from the site URL, social sharing images, custom icons, and a custom 404 page.
+- A premium welcome intro on the home page: the emblem's wavy bands stroke-draw in from the outside in (gold, cream and orange, traced from the logo artwork), the centre mound pops, the Food Planks lockup rises, a "Setting your table" loader fills, then the veil lifts. Shows once per tab session, with Skip intro and Escape, background locking + inert content, and full bypass for reduced-motion preferences. Open `/?welcome=stay` to preview it deterministically.
 
 No animation library is required.
 
@@ -85,9 +73,7 @@ See `/credits` for sources. Photography is owner-supplied Food Planks imagery; f
 npm run test:e2e
 ```
 
-Playwright checks desktop/mobile rendering, cuisine tabs, gallery keyboard controls and focus restoration, external destinations, and accessibility. It starts a production server on port 3100; build first. Uses the existing VM Chromium binary when available; otherwise run `npx playwright install chromium`.
-
-The expanded suite also covers 320–844px viewports, landscape, native touch gestures, overlay scroll restoration, reduced motion, rapid filter changes, enlarged body text, and accessibility of the mobile menu and action bar. Mobile-only checks are intentionally skipped in the desktop project.
+Playwright checks desktop/mobile rendering of the home page (gallery lightbox keyboard controls, seating tabs, FAQ, enquiry dialog), banquet showcase filtering and dialogs, WCAG AA accessibility on every page, and the welcome intro (preview mode, auto-exit, session behaviour, reduced-motion skip). It starts a production server on port 3100; build first. Uses the existing VM Chromium binary when available; otherwise run `npx playwright install chromium`.
 
 ### Reproducible mobile loading sample
 

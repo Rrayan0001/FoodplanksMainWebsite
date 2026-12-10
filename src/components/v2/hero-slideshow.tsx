@@ -39,7 +39,14 @@ export function HeroSlideshow() {
             className={`v2-hero-slide${index === active ? " is-active" : ""}`}
             aria-hidden={index !== active}
           >
-            <Image src={slide.src} alt={slide.alt} fill preload={index === 0} sizes="100vw" />
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              preload={index === 0}
+              sizes="100vw"
+              style={slide.position ? { objectPosition: slide.position } : undefined}
+            />
           </div>
         ))}
       </div>
@@ -62,7 +69,11 @@ export function HeroSlideshow() {
             aria-pressed={paused}
             onClick={() => setPaused((current) => !current)}
           >
-            {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+            {paused ? (
+              <Play size={12} aria-hidden="true" />
+            ) : (
+              <Pause size={12} aria-hidden="true" />
+            )}
           </button>
         </div>
       )}

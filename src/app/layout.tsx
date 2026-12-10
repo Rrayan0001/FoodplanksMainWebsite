@@ -4,6 +4,7 @@ import { V2Motion } from "@/components/v2/motion";
 import { SiteFooter } from "@/components/v2/site-footer";
 import { SiteHeader } from "@/components/v2/site-header";
 import WelcomeOverlay from "@/components/welcome-overlay";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./welcome.css";
 import "./v2.css";
@@ -18,10 +19,7 @@ const serif = Cormorant_Garamond({
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Food Planks — Multi-cuisine restaurant in Yelahanka New Town, Bengaluru",
     template: "%s · Food Planks",
@@ -29,6 +27,8 @@ export const metadata: Metadata = {
   description:
     "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town. North Indian, Continental, Chinese, seafood and more.",
   openGraph: {
+    siteName: "Food Planks",
+    url: "/",
     title: "Food Planks — Gather round. Stay a while.",
     description:
       "Wooden-themed, family-friendly multi-cuisine restaurant in Yelahanka New Town, Bengaluru.",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/images/hero-sunset.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#183d32", viewportFit: "cover" };
