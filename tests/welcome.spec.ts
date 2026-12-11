@@ -11,8 +11,10 @@ test("welcome preview stays, dismisses, and does not consume the session", async
   await expect(overlay.locator(".welcome-doodle-band.welcome-inner-arch")).toHaveCount(1);
   await expect(overlay.locator(".welcome-mound")).toHaveCount(1);
   await expect(overlay.getByText("SETTING YOUR TABLE")).toBeVisible();
-  await expect(overlay.locator("img.welcome-wordmark")).toBeVisible();
-  await expect(overlay.locator("img.welcome-wordmark")).toHaveAttribute("alt", "Food Planks");
+  await expect(overlay.locator(".welcome-word")).toBeVisible();
+  await expect(overlay.locator(".welcome-word")).toHaveText("FOOD PLANKS");
+  await expect(overlay.locator(".welcome-tag")).toBeVisible();
+  await expect(overlay.locator(".welcome-tag")).toHaveText("Taste of the Town");
   expect(
     (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze())
       .violations,

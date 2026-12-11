@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useScrollLock } from "./use-scroll-lock";
@@ -251,14 +250,8 @@ export default function WelcomeOverlay() {
           />
           <path className="welcome-mound" d={moundPath()} fill={MOUND_COLOR} />
         </svg>
-        <Image
-          src="/images/logo-wordmark.png"
-          alt="Food Planks"
-          width={933}
-          height={277}
-          priority
-          className="welcome-wordmark"
-        />
+        <p className="welcome-word">FOOD PLANKS</p>
+        <p className="welcome-tag">Taste of the Town</p>
         <div className="welcome-loader" aria-hidden="true">
           <span />
         </div>
