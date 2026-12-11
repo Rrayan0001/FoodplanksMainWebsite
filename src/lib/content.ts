@@ -124,6 +124,8 @@ export type Cuisine = {
   description: string;
   image: string;
   alt: string;
+  /** Focal point for the card crop. */
+  position?: string;
 };
 
 export const cuisines: Cuisine[] = [
@@ -140,6 +142,7 @@ export const cuisines: Cuisine[] = [
     description: "Something different for every plate on the table.",
     image: "/images/food-5.jpg",
     alt: "Continental and Chinese dishes at Food Planks, Yelahanka",
+    position: "center 70%",
   },
   {
     name: "Seafood & Biryani",
@@ -147,6 +150,7 @@ export const cuisines: Cuisine[] = [
     description: "A long menu, so everyone finds something.",
     image: "/images/food-6.jpg",
     alt: "Seafood and biryani from the Food Planks menu",
+    position: "center 70%",
   },
   {
     name: "Salads & Fast Food",
@@ -169,6 +173,8 @@ export type BanquetPackage = {
   price: number;
   blurb: string;
   image: string;
+  /** Focal point for the card crop; promo/portrait sources need framing. */
+  position?: string;
   includes: string[];
 };
 
@@ -180,6 +186,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       blurb:
         "A generous vegetarian table: two snacks, two soups, two mains, dal, rice and bread service, with two desserts.",
       image: "/images/food-north-indian.jpg",
+      position: "center 46%",
       includes: [
         "1 welcome drink",
         "2 snacks",
@@ -200,6 +207,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       blurb:
         "The middle table: a third snack and main course, hot dessert with ice cream, and the full rice-and-bread service.",
       image: "/images/food-2.jpg",
+      position: "center 64%",
       includes: [
         "1 welcome drink",
         "3 snacks",
@@ -220,6 +228,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       blurb:
         "The full vegetarian spread: four snacks, four mains, three salads, and two desserts, hot and cold.",
       image: "/images/food-2.jpg",
+      position: "center 64%",
       includes: [
         "2 welcome drinks",
         "4 snacks",
@@ -242,6 +251,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       blurb:
         "A mixed table: veg and non-veg snacks, three mains with chicken, flavoured rice and two desserts.",
       image: "/images/food-6.jpg",
+      position: "center 70%",
       includes: [
         "1 welcome drink",
         "2 snacks (1 veg, 1 non-veg)",
@@ -262,6 +272,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       blurb:
         "A step up: paneer joins the snacks, soups come veg and non-veg, and desserts are served hot and cold.",
       image: "/images/food-3.jpg",
+      position: "center 62%",
       includes: [
         "1 welcome drink",
         "3 snacks (1 veg, 1 paneer, 1 non-veg)",
@@ -282,6 +293,7 @@ export const banquet: Record<"veg" | "nonVeg", BanquetPackage[]> = {
       blurb:
         "The complete non-vegetarian banquet: four snacks, three mains with paneer and chicken, three salads and two desserts.",
       image: "/images/food-5.jpg",
+      position: "center 70%",
       includes: [
         "2 welcome drinks",
         "4 snacks (2 veg, 2 non-veg)",

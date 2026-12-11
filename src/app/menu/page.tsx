@@ -50,6 +50,7 @@ export default function V2MenuPage() {
                     alt={item.alt}
                     fill
                     sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 20vw"
+                    style={item.position ? { objectPosition: item.position } : undefined}
                   />
                 </div>
                 <div className="v2-cuisine-body">

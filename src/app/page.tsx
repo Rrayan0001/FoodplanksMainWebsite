@@ -206,6 +206,7 @@ export default function V2HomePage() {
                     alt={item.alt}
                     fill
                     sizes="(max-width: 900px) 100vw, 33vw"
+                    style={item.position ? { objectPosition: item.position } : undefined}
                   />
                 </div>
                 <div className="v2-highlight-body">

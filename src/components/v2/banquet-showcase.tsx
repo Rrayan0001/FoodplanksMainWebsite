@@ -89,6 +89,7 @@ export function BanquetShowcase({ variant = "page" }: { variant?: "page" | "home
                 alt=""
                 fill
                 sizes="(max-width: 760px) 100vw, (max-width: 1020px) 50vw, 33vw"
+                style={item.position ? { objectPosition: item.position } : undefined}
               />
               <span className="v2-showcase-tier">{item.tier}</span>
             </button>
