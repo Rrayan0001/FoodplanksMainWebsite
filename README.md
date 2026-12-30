@@ -51,7 +51,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the deployed website origin for absolute social-sh
 - Real menu link to Food Planks’ published Zomato listing and phone/WhatsApp enquiries.
 - Google Maps directions using the listed restaurant coordinates.
 - SEO metadata, sitemap and robots generated from the site URL, social sharing images, custom icons, and a custom 404 page.
-- A premium welcome intro on the home page: the emblem's wavy bands stroke-draw in from the outside in (gold, cream and orange, traced from the logo artwork), the centre mound pops, the Food Planks lockup rises, a "Setting your table" loader fills, then the veil lifts. Shows once per tab session, with Skip intro and Escape, background locking + inert content, and full bypass for reduced-motion preferences. Open `/?welcome=stay` to preview it deterministically.
+- The home page welcome intro holds the original Food Planks logo still while a warm light builds and a thin line fills. The intro fades into the home page once per tab session, with Skip intro, Escape and reduced-motion support. Open `/?welcome=stay` to preview it.
 
 No animation library is required.
 

@@ -6,15 +6,11 @@ test("welcome preview stays, dismisses, and does not consume the session", async
   await page.goto("/?welcome=stay");
   const overlay = page.getByRole("dialog", { name: "Welcome to Food Planks" });
   await expect(overlay).toBeVisible();
-  await expect(overlay.locator(".welcome-doodle path")).toHaveCount(8);
-  await expect(overlay.locator(".welcome-doodle-band")).toHaveCount(7);
-  await expect(overlay.locator(".welcome-doodle-band.welcome-inner-arch")).toHaveCount(1);
-  await expect(overlay.locator(".welcome-mound")).toHaveCount(1);
+  const logo = overlay.getByRole("img", { name: "Food Planks — Taste of the Town" });
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveCSS("animation-name", "none");
+  await expect(logo).toHaveCSS("transform", "none");
   await expect(overlay.getByText("SETTING YOUR TABLE")).toBeVisible();
-  await expect(overlay.locator(".welcome-word")).toBeVisible();
-  await expect(overlay.locator(".welcome-word")).toHaveText("FOOD PLANKS");
-  await expect(overlay.locator(".welcome-tag")).toBeVisible();
-  await expect(overlay.locator(".welcome-tag")).toHaveText("Taste of the Town");
   expect(
     (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze())
       .violations,

@@ -1,11 +1,8 @@
-/* Food Planks welcome intro: emblem bands stroke-draw in, then the veil lifts. */
-
 /* Pre-paint gate (data-intro set by bootstrap script in layout). */
 html:not([data-intro="show"]) .welcome {
   display: none !important;
 }
 
-/* Hold the hero slideshow drift until the intro starts leaving. */
 html[data-intro="show"]:not([data-intro-done]) .v2-hero-slide.is-active img {
   animation-play-state: paused !important;
 }
@@ -14,195 +11,107 @@ html[data-intro="show"]:not([data-intro-done]) .v2-hero-slide.is-active img {
   position: fixed;
   inset: 0;
   z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: 1fr auto;
   overflow: auto;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  isolation: isolate;
   color: var(--cream);
-  background: radial-gradient(120% 90% at 50% 8%, #1e4c3e 0%, var(--forest-dark) 62%);
-  transition: transform 0.55s cubic-bezier(0.72, 0, 0.18, 1);
+  background: radial-gradient(ellipse at 50% 35%, #214639, #102d25 68%, #0a211b);
+  transition: opacity 0.55s cubic-bezier(0.32, 0, 0.25, 1);
 }
+
 .welcome-leaving {
-  transform: translateY(-102%);
+  opacity: 0;
 }
+
+.welcome-light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 36% 47% at 50% 40%, #edb58f33, transparent);
+  animation: welcome-light-in 1.65s ease-out both;
+}
+
 .welcome-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: 18px 0;
   text-align: center;
-  padding: 44px 24px 90px;
-  animation: welcome-content-in 0.45s ease both;
 }
-.welcome-leaving .welcome-inner {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.welcome-eyebrow {
+
+.welcome-eyebrow,
+.welcome-hint {
   font-size: 10px;
-  letter-spacing: 2.4px;
+  letter-spacing: 0.22em;
+}
+
+.welcome-eyebrow {
   color: var(--peach);
-  animation: welcome-rise 0.55s 0.1s both;
 }
-.welcome-doodle {
-  width: min(300px, 80vw);
+
+.welcome-logo {
+  display: block;
+  width: min(255px, 70vw, 43vh);
   height: auto;
-  margin: 22px 0 0;
+  margin-block: 22px;
 }
-.welcome-doodle-band {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: doodle-draw 0.85s cubic-bezier(0.45, 0, 0.35, 1) forwards;
-}
-.welcome-mound {
-  stroke: none;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: core-pop 0.45s 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-}
-.welcome-word {
-  font-family: var(--font-display), "Cinzel", serif;
-  font-weight: 700;
-  font-size: clamp(34px, 8vw, 52px);
-  line-height: 1.1;
-  letter-spacing: 0.14em;
-  padding-left: 0.14em;
-  margin-top: 24px;
-  color: #e9bc63;
-  background: linear-gradient(180deg, #f4d98c 0%, #e4b355 48%, #c98f31 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: welcome-rise 0.7s 1.7s both;
-}
-.welcome-tag {
-  font-family: var(--font-script), cursive;
-  font-size: clamp(36px, 9vw, 56px);
-  line-height: 1.15;
-  color: #d08343;
-  margin-top: 2px;
-  rotate: -2deg;
-  animation: welcome-rise 0.7s 1.85s both;
-}
+
 .welcome-loader {
-  width: min(220px, 50vw);
+  width: min(150px, 42vw);
   height: 1px;
-  margin-top: 28px;
   overflow: hidden;
-  background: #ffffff2e;
+  background: #ffffff36;
 }
+
 .welcome-loader > span {
   display: block;
   height: 100%;
   background: var(--peach);
   transform-origin: left;
-  animation: loader-fill 2.3s 0.45s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  animation: welcome-line-fill 1.65s ease-out both;
 }
+
 .welcome-hint {
-  font-size: 9px;
-  letter-spacing: 2px;
   color: #c3cdbf;
   margin-top: 12px;
-  animation: welcome-rise 0.5s 0.4s both;
 }
+
 .welcome-skip {
-  position: absolute;
-  right: 20px;
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  justify-self: end;
   min-height: 48px;
   padding: 12px 18px;
   background: transparent;
-  border: 1px solid #ffffff45;
+  border: 1px solid #ffffff59;
   color: var(--cream);
   font-size: 12px;
   letter-spacing: 1px;
   touch-action: manipulation;
 }
+
 .welcome-skip:hover {
   background: var(--peach);
   border-color: var(--peach);
   color: var(--forest-dark);
 }
 
-@keyframes doodle-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes core-pop {
+@keyframes welcome-light-in {
   from {
     opacity: 0;
-    transform: scale(0.55);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes welcome-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes welcome-content-in {
-  from {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes loader-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
-@media (max-height: 620px) {
-  .welcome-inner {
-    padding: 28px 20px 84px;
-  }
-  .welcome-doodle {
-    width: min(180px, 52vw);
-    margin: 14px 0 0;
-  }
-  .welcome-word {
-    font-size: clamp(28px, 7vw, 40px);
-    margin-top: 14px;
-  }
-  .welcome-tag {
-    font-size: clamp(28px, 7vw, 42px);
-  }
-  .welcome-loader {
-    margin-top: 18px;
+@keyframes welcome-line-fill {
+  from {
+    transform: scaleX(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .welcome {
     display: none;
-  }
-  .welcome-doodle-band,
-  .welcome-mound,
-  .welcome-word,
-  .welcome-tag,
-  .welcome-hint,
-  .welcome-eyebrow,
-  .welcome-loader > span,
-  .welcome-inner {
-    animation: none !important;
   }
 }

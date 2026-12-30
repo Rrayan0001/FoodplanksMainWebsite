@@ -1,137 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useScrollLock } from "./use-scroll-lock";
 
 const SEEN_KEY = "foodplanks-welcome-seen";
-const SHOW_MS = 3200;
+const SHOW_MS = 1800;
 const EXIT_MS = 550;
 
 /**
- * The Food Planks emblem, traced from the logo artwork: six hand-drawn wavy
- * bands, a thicker orange inner arch, and a small centre mound. Radii,
- * endpoint lengths, stroke weights and colours are sampled from
- * public/images/logo-fp.png (viewBox 200×116 maps the 913×510 emblem), so
- * each band keeps its own irregular wave instead of one shared sine.
- */
-type Band = {
-  color: string;
-  rx: number;
-  ry: number;
-  baseY: number;
-  strokeWidth: number;
-  waves: number;
-  amp: number;
-  phase: number;
-};
-
-const CX = 100;
-const BANDS: Band[] = [
-  { color: "#e7c46f", rx: 96, ry: 91, baseY: 101, strokeWidth: 6.9, waves: 9, amp: 2.9, phase: 0 },
-  {
-    color: "#f5f3e3",
-    rx: 83,
-    ry: 79,
-    baseY: 102,
-    strokeWidth: 6.5,
-    waves: 8,
-    amp: 2.7,
-    phase: 1.3,
-  },
-  {
-    color: "#f8f0cf",
-    rx: 70.5,
-    ry: 66,
-    baseY: 102,
-    strokeWidth: 6.5,
-    waves: 9,
-    amp: 2.5,
-    phase: 2.6,
-  },
-  {
-    color: "#efd9ac",
-    rx: 58,
-    ry: 54,
-    baseY: 103,
-    strokeWidth: 6.3,
-    waves: 8,
-    amp: 2.3,
-    phase: 0.7,
-  },
-  {
-    color: "#f1dcb2",
-    rx: 45.5,
-    ry: 41,
-    baseY: 104,
-    strokeWidth: 6.1,
-    waves: 7,
-    amp: 2.1,
-    phase: 3.4,
-  },
-  {
-    color: "#e9cd8f",
-    rx: 33.5,
-    ry: 28.5,
-    baseY: 108,
-    strokeWidth: 5.5,
-    waves: 6,
-    amp: 1.8,
-    phase: 1.9,
-  },
-];
-const INNER_ARCH: Band = {
-  color: "#d9a756",
-  rx: 19,
-  ry: 17.5,
-  baseY: 102,
-  strokeWidth: 6.9,
-  waves: 4,
-  amp: 1.1,
-  phase: 0.4,
-};
-const MOUND_COLOR = "#d29e57";
-
-/** One wavy elliptical band, drawn from the left terminal over the apex. */
-function bandPath(band: Band) {
-  const steps = 120;
-  let d = "";
-  for (let step = 0; step <= steps; step += 1) {
-    const t = step / steps;
-    const angle = Math.PI * (1 - t);
-    const envelope = 0.8 + 0.35 * Math.abs(Math.cos(angle)) ** 2;
-    const wave =
-      envelope *
-      (band.amp * Math.sin(band.waves * angle + band.phase) +
-        band.amp * 0.25 * Math.sin(band.waves * 2.3 * angle + band.phase * 1.7));
-    const x = CX + (band.rx + wave) * Math.cos(angle);
-    const y = band.baseY - (band.ry + wave * 0.9) * Math.sin(angle);
-    d += `${step === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
-  }
-  return d.trim();
-}
-
-/** Small filled dome at the centre base, drawn after the inner arch. */
-function moundPath() {
-  const rx = 8;
-  const ry = 7.5;
-  const baseY = 103;
-  const steps = 32;
-  let d = "";
-  for (let step = 0; step <= steps; step += 1) {
-    const angle = Math.PI * (1 - step / steps);
-    const x = CX + rx * Math.cos(angle);
-    const y = baseY - ry * Math.sin(angle);
-    d += `${step === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
-  }
-  d += `L${(CX + rx).toFixed(1)} ${baseY} L${(CX - rx).toFixed(1)} ${baseY} Z`;
-  return d.trim();
-}
-
-/**
- * Premium welcome intro: the emblem bands sketch in one by one from the
- * outside in, the mound pops, the FOOD PLANKS lockup rises, then the veil
- * lifts and the hero entrance begins.
+ * Keeps the original logo still while light moves behind it.
  * Shows once per tab session; skipped entirely for reduced motion.
  * ?welcome=stay forces the show for previews without consuming the session.
  *
@@ -226,32 +105,18 @@ export default function WelcomeOverlay() {
       aria-modal="true"
       aria-label="Welcome to Food Planks"
     >
+      <div className="welcome-light" aria-hidden="true" />
       <div className="welcome-inner">
         <p className="welcome-eyebrow">A WOODEN-THEMED ESCAPE IN YELAHANKA</p>
-        <svg className="welcome-doodle" viewBox="0 0 200 116" fill="none" aria-hidden="true">
-          {BANDS.map((band, index) => (
-            <path
-              key={band.color}
-              className="welcome-doodle-band"
-              pathLength={100}
-              stroke={band.color}
-              strokeWidth={band.strokeWidth}
-              style={{ animationDelay: `${index * 0.16}s` }}
-              d={bandPath(band)}
-            />
-          ))}
-          <path
-            className="welcome-doodle-band welcome-inner-arch"
-            pathLength={100}
-            stroke={INNER_ARCH.color}
-            strokeWidth={INNER_ARCH.strokeWidth}
-            style={{ animationDelay: "0.96s", animationDuration: "0.7s" }}
-            d={bandPath(INNER_ARCH)}
-          />
-          <path className="welcome-mound" d={moundPath()} fill={MOUND_COLOR} />
-        </svg>
-        <p className="welcome-word">FOOD PLANKS</p>
-        <p className="welcome-tag">Taste of the Town</p>
+        <Image
+          className="welcome-logo"
+          src="/images/logo-fp.png"
+          alt="Food Planks — Taste of the Town"
+          width={512}
+          height={404}
+          unoptimized
+          loading="eager"
+        />
         <div className="welcome-loader" aria-hidden="true">
           <span />
         </div>

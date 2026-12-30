@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, DM_Sans, Pinyon_Script } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { V2Motion } from "@/components/v2/motion";
 import { SiteFooter } from "@/components/v2/site-footer";
 import { SiteHeader } from "@/components/v2/site-header";
@@ -17,18 +17,6 @@ const serif = Cormorant_Garamond({
   display: "swap",
 });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const display = Cinzel({
-  subsets: ["latin"],
-  weight: ["700"],
-  variable: "--font-display",
-  display: "swap",
-});
-const script = Pinyon_Script({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-script",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -66,11 +54,7 @@ const introBootstrap = `(function(){try{var reduced=matchMedia("(prefers-reduced
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${serif.variable} ${sans.variable} ${display.variable} ${script.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
       </head>
